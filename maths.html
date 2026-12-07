@@ -185,6 +185,16 @@
     .pad-btn.del { background: #fdeef0; color: var(--coral-dark); }
     .pad-btn.go { background: linear-gradient(110deg, var(--aqua-dark), var(--aqua)); color: #fff; border-color: transparent; box-shadow: 0 4px 0 rgba(31, 155, 143, .55); }
 
+    /* wrong-answer feedback (replaces the keypad in place, like Français) */
+    .quiz-feedback {
+      flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      width: min(100%, 360px); margin: 8px auto 0;
+    }
+    .fb { margin: 0; font-weight: 850; font-size: clamp(.98rem, 3.6vmin, 1.12rem); line-height: 1.35; text-align: center; }
+    .fb.bad { color: var(--red); }
+    .fb .ans { color: var(--ink); }
+    .quiz-feedback .primary { min-height: 50px; }
+
     /* results */
     #resultsScreen { justify-content: flex-start; }
     .trophy { display: block; margin: 4px auto 6px; font-size: clamp(3.2rem, 12vmin, 5rem); animation: trophyPop .75s cubic-bezier(.2,.9,.3,1.35) both; }
@@ -307,6 +317,10 @@
             </div>
           </div>
           <div class="pad" id="pad"></div>
+          <div class="quiz-feedback hidden" id="quizFeedback">
+            <p class="fb bad" id="quizFbText"></p>
+            <button class="primary" id="nextBtn" type="button">Question suivante →</button>
+          </div>
         </div>
 
         <!-- results -->
@@ -377,6 +391,8 @@
       clearTimeout(advanceTimer);
       clearReaction();
       locked = false; input = "";
+      $("quizFeedback").classList.add("hidden");
+      $("pad").classList.remove("hidden");
       const q = questions[qi];
       $("eqPre").textContent = q.pre;
       $("eqPost").textContent = q.post;
@@ -396,6 +412,12 @@
     function tapDigit(d) { if (locked) return; if (input.length >= 2) return; input += d; updateBox(); }
     function backspace() { if (locked) return; input = input.slice(0, -1); updateBox(); }
 
+    function nextQuestion() {
+      clearTimeout(advanceTimer);
+      qi += 1;
+      if (qi >= questions.length) showResults(); else showQuestion();
+    }
+
     function submit() {
       if (locked || input === "") return;
       locked = true;
@@ -406,12 +428,25 @@
       box.classList.remove("empty");
       box.textContent = input;
       box.classList.add(ok ? "ok" : "bad");
-      if (ok) correctCount += 1; else errors.push({ full: q.full, given });
-      react(ok ? "good" : "bad", ok ? 2 : 1);
-      advanceTimer = setTimeout(() => {
-        qi += 1;
-        if (qi >= questions.length) showResults(); else showQuestion();
-      }, 1100);
+      if (ok) {
+        correctCount += 1;
+        react("good", 2);
+        advanceTimer = setTimeout(nextQuestion, 1100);
+        return;
+      }
+      // Wrong answer: show the correct answer and wait for a tap, like Français.
+      errors.push({ full: q.full, given });
+      react("bad", 1);
+      const fb = $("quizFbText");
+      fb.replaceChildren();
+      fb.append(
+        document.createTextNode("La bonne réponse était "),
+        Object.assign(document.createElement("span"), { className: "ans", textContent: String(q.answer) }),
+        document.createTextNode(" : " + q.full)
+      );
+      $("nextBtn").textContent = qi + 1 >= questions.length ? "Voir mon score →" : "Question suivante →";
+      $("pad").classList.add("hidden");
+      $("quizFeedback").classList.remove("hidden");
     }
 
     function showResults() {
@@ -534,13 +569,17 @@
     $("goAdd").addEventListener("click", () => showOnly("setupAdd"));
     document.querySelectorAll("[data-menu]").forEach((b) => b.addEventListener("click", () => showOnly("mathHome")));
     $("againBtn").addEventListener("click", () => startQuiz(section, chosen));
+    $("nextBtn").addEventListener("click", nextQuestion);
     $("otherBtn").addEventListener("click", () => showOnly(section === "comp" ? "setupComp" : "setupAdd"));
 
     document.addEventListener("keydown", (e) => {
       if ($("quizScreen").classList.contains("hidden")) return;
       if (e.key >= "0" && e.key <= "9") { tapDigit(e.key); }
       else if (e.key === "Backspace") { backspace(); }
-      else if (e.key === "Enter") { submit(); }
+      else if (e.key === "Enter") {
+        if (!$("quizFeedback").classList.contains("hidden")) nextQuestion();
+        else submit();
+      }
     });
   </script>
 
