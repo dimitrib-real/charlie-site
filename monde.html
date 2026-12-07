@@ -1008,7 +1008,29 @@
     function showOnly(id) {
       screens.forEach((s) => $(s).classList.toggle("hidden", s !== id));
       document.body.classList.toggle("sheet-mode", id === "sheetScreen");
+      syncHistory(id);
     }
+
+    /* Browser Back: one history entry per subject visit. Entering a lesson
+       or game pushes an entry, so Back returns to the themes menu instead
+       of leaving for the home page; a second Back leaves normally. Forward
+       restores the deep screen. Later screen changes only replace the
+       entry's state, so Back never steps through every screen. */
+    const HOME_SCREEN = "homeScreen";
+    function syncHistory(id) {
+      try {
+        if (!window.history || !history.pushState) return;
+        const cur = history.state && history.state.screen;
+        if (id === HOME_SCREEN || (cur && cur !== HOME_SCREEN)) history.replaceState({ screen: id }, "");
+        else history.pushState({ screen: id }, "");
+      } catch (e) {}
+    }
+    function goHomeFromHistory() { clearTimeout(advanceTimer); goHome(); }
+    window.addEventListener("popstate", (e) => {
+      const id = e.state && e.state.screen;
+      if (id && screens.includes(id)) { if (id === HOME_SCREEN) goHomeFromHistory(); else showOnly(id); }
+      else goHomeFromHistory();
+    });
     function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
     function shuffle(items) { const a = [...items]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
     const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -1124,7 +1146,11 @@
         return b;
       }));
     }
-    function goHome() { stopReading(); stopSpeech(); clearReaction(); renderHome(); showOnly("homeScreen"); }
+    function goHome() {
+      const cur = history.state && history.state.screen;
+      if (cur && cur !== HOME_SCREEN) { try { history.back(); return; } catch (e) {} }
+      stopReading(); stopSpeech(); clearReaction(); renderHome(); showOnly("homeScreen");
+    }
     function openTopic(t) {
       topic = t; stopReading(); stopSpeech(); clearReaction();
       const r = renderLesson(t); lessonUnits = r.units;

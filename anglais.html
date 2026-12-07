@@ -525,7 +525,39 @@
       screens.forEach((s) => $(s).classList.toggle("hidden", s !== id));
       // printing replaces the page with the corrections sheet only while that screen is open
       document.body.classList.toggle("sheet-mode", id === "spellSheet");
+      syncHistory(id);
     }
+
+    /* Browser Back: one history entry per subject visit. Entering a game
+       pushes an entry, so Back returns to the English menu instead of
+       leaving for the home page; a second Back leaves normally. Forward
+       restores the deep screen. Later screen changes only replace the
+       entry's state, so Back never steps through every screen. */
+    const HOME_SCREEN = "engHome";
+    function syncHistory(id) {
+      try {
+        if (!window.history || !history.pushState) return;
+        const cur = history.state && history.state.screen;
+        if (id === HOME_SCREEN || (cur && cur !== HOME_SCREEN)) history.replaceState({ screen: id }, "");
+        else history.pushState({ screen: id }, "");
+      } catch (e) {}
+    }
+    function goHomeFromHistory() { goMenu(); }
+    /* Back to the English menu from inside the subject: if the current
+       screen has a history entry, step back to it (which also drops the
+       entry, so a later Back leaves the page); otherwise just show the menu. */
+    function goMenu() {
+      const cur = history.state && history.state.screen;
+      if (cur && cur !== HOME_SCREEN) { try { history.back(); return; } catch (e) {} }
+      clearTimeout(fTimer); fLock = false;
+      if (speechOK) { try { speechSynthesis.cancel(); } catch (e) {} }
+      clearReaction(); showOnly(HOME_SCREEN);
+    }
+    window.addEventListener("popstate", (e) => {
+      const id = e.state && e.state.screen;
+      if (id && screens.includes(id)) { if (id === HOME_SCREEN) goHomeFromHistory(); else showOnly(id); }
+      else goHomeFromHistory();
+    });
 
     const STORE_FLASH = "anglais.flashwords.v1";
     const STORE_WORDS_OLD = "anglais.words.v1";
@@ -895,7 +927,7 @@
       if (editTarget === "spell") { spellWords = lines; saveList(unitKey(unit), spellWords); } else { flashWords = lines; saveList(STORE_FLASH, flashWords); }
       refreshCounts(); closeEditor();
     }
-    function closeEditor() { showOnly(editTarget === "spell" ? "spellStart" : "engHome"); }
+    function closeEditor() { if (editTarget === "spell") showOnly("spellStart"); else goMenu(); }
 
     /* ---------- wire up ---------- */
     if (speechOK) { loadVoices(); try { speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {} }
@@ -916,7 +948,7 @@
     $("spellGo").addEventListener("click", () => startSpell(spellWords));
     $("editFlash").addEventListener("click", () => openEditor("flash"));
     $("editSpell").addEventListener("click", () => openEditor("spell"));
-    document.querySelectorAll("[data-menu]").forEach((b) => b.addEventListener("click", () => showOnly("engHome")));
+    document.querySelectorAll("[data-menu]").forEach((b) => b.addEventListener("click", goMenu));
 
     $("flashHearBtn").addEventListener("click", flashHear);
     $("flashReplay").addEventListener("click", () => speak(fCurrent, true));

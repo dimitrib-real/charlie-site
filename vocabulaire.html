@@ -768,7 +768,41 @@
       screens.forEach((s) => $(s).classList.toggle("hidden", s !== id));
       // printing replaces the page with the corrections sheet only while that screen is open
       document.body.classList.toggle("sheet-mode", id === "sheetScreen");
+      syncHistory(id);
     }
+
+    /* Browser Back: one history entry per subject visit. Entering a game
+       pushes an entry, so Back returns to the start screen instead of
+       leaving for the home page; a second Back leaves normally. Forward
+       restores the deep screen. Later screen changes only replace the
+       entry's state, so Back never steps through every screen. */
+    const HOME_SCREEN = "startScreen";
+    function syncHistory(id) {
+      try {
+        if (!window.history || !history.pushState) return;
+        const cur = history.state && history.state.screen;
+        if (id === HOME_SCREEN || (cur && cur !== HOME_SCREEN)) history.replaceState({ screen: id }, "");
+        else history.pushState({ screen: id }, "");
+      } catch (e) {}
+    }
+    function goHomeFromHistory() { goMenu(); }
+    /* Back to the start screen from inside the subject: if the current
+       screen has a history entry, step back to it (which also drops the
+       entry, so a later Back leaves the page); otherwise just show the menu. */
+    function goMenu() {
+      const cur = history.state && history.state.screen;
+      if (cur && cur !== HOME_SCREEN) { try { history.back(); return; } catch (e) {} }
+      clearTimeout(flashTimeout);
+      clearTimeout(reactionTimer);
+      const rl = $("reactionLayer"); if (rl) rl.replaceChildren();
+      if (speechOK) { try { speechSynthesis.cancel(); } catch (e) {} }
+      showOnly(HOME_SCREEN);
+    }
+    window.addEventListener("popstate", (e) => {
+      const id = e.state && e.state.screen;
+      if (id && screens.includes(id)) { if (id === HOME_SCREEN) goHomeFromHistory(); else showOnly(id); }
+      else goHomeFromHistory();
+    });
     function refreshCounts() {
       const n = allWords.length;
       $("editListBtn").textContent = `✏️ Modifier la liste ${GROUP_LABELS[group]} (${n} mot${n > 1 ? "s" : ""})`;
@@ -1058,7 +1092,7 @@
       allWords = lines;
       saveWords(allWords);
       refreshCounts();
-      showOnly("startScreen");
+      goMenu();
     }
 
     /* ---------- wire up ---------- */
@@ -1096,7 +1130,7 @@
     $("sheetBack").addEventListener("click", () => showOnly("endScreen"));
     $("sheetPrint").addEventListener("click", () => { try { window.print(); } catch (e) {} });
     $("saveEdit").addEventListener("click", saveEditor);
-    $("cancelEdit").addEventListener("click", () => showOnly("startScreen"));
+    $("cancelEdit").addEventListener("click", goMenu);
     $("resetEdit").addEventListener("click", () => { $("wordEditor").value = GROUPS[group].join("\n"); $("editMsg").textContent = ""; });
   </script>
 
