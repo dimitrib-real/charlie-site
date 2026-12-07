@@ -505,6 +505,8 @@
             <button class="mode-option" data-group="o" type="button">[o]</button>
             <button class="mode-option" data-group="e" type="button">[e]</button>
             <button class="mode-option" data-group="ai" type="button">[ɛ]</button>
+            <button class="mode-option" data-group="sSS" type="button">[s] ss</button>
+            <button class="mode-option" data-group="sC" type="button">[s] c</button>
             <button class="mode-option" data-group="temps" type="button">[présent · passé · futur]</button>
             <button class="mode-option" data-group="invA" type="button">[<span class="gl">invariables</span><span class="gs">inv.</span> 1–6]</button>
             <button class="mode-option" data-group="invB" type="button">[<span class="gl">invariables</span><span class="gs">inv.</span> 7–12]</button>
@@ -618,6 +620,20 @@
       "une forêt", "la tête", "la mer", "une fête", "après", "très"
     ];
 
+    // [s] written "ss" between two vowels — from Charlie's book, 2026-12-07.
+    // "un parasol" and "un tournesol" are listed in the book as exceptions
+    // to that rule, and are included here so she can practise them with it.
+    const WORDS_S_SS = [
+      "un poisson", "une classe", "un bassin", "une tasse", "la vitesse",
+      "la chasse", "un chasseur", "chasser", "un parasol", "un tournesol"
+    ];
+
+    // [s] written "c" before e, i or y — from Charlie's book, 2026-12-07.
+    const WORDS_S_C = [
+      "un citron", "une place", "la force", "une glace", "le cirque",
+      "un prince", "décembre", "un cygne"
+    ];
+
     // words added to the [e] list in Nov 2026; merged into a list already saved on a device
     const E_ADDED = ["trouver - trouvé", "dernier - dernière", "et - est"];
 
@@ -647,8 +663,8 @@
     const WORDS_INV_B = [...new Set([...WORDS_INV7, ...WORDS_INV8, ...WORDS_INV9, ...WORDS_INV10, ...WORDS_INV11, ...WORDS_INV12])];
     const WORDS_INV_C = [...new Set([...WORDS_INV13, ...WORDS_INV14])];
 
-    const GROUPS = { o: WORDS_O, e: WORDS_E, ai: WORDS_AI, temps: WORDS_TEMPS, invA: WORDS_INV_A, invB: WORDS_INV_B, invC: WORDS_INV_C };
-    const GROUP_LABELS = { o: "[o]", e: "[e]", ai: "[ɛ]", temps: "[présent · passé · futur]", invA: "[invariables 1–6]", invB: "[invariables 7–12]", invC: "[invariables 13–14]" };
+    const GROUPS = { o: WORDS_O, e: WORDS_E, ai: WORDS_AI, sSS: WORDS_S_SS, sC: WORDS_S_C, temps: WORDS_TEMPS, invA: WORDS_INV_A, invB: WORDS_INV_B, invC: WORDS_INV_C };
+    const GROUP_LABELS = { o: "[o]", e: "[e]", ai: "[ɛ]", sSS: "[s] ss", sC: "[s] c", temps: "[présent · passé · futur]", invA: "[invariables 1–6]", invB: "[invariables 7–12]", invC: "[invariables 13–14]" };
     // a device last left on one of the old separate lists opens on the matching combined list
     const OLD_GROUPS = { present: "temps", passe: "temps", futur: "temps", inv: "invA", inv1: "invA", inv2: "invA", inv3: "invA" };
 
