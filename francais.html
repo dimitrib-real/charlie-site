@@ -99,6 +99,8 @@
     }
     .eyebrow { margin: 0 0 10px; color: var(--muted); font-weight: 800; font-size: .9rem; text-transform: uppercase; letter-spacing: .07em; }
     .intro-copy { max-width: 440px; margin: 10px auto 16px; font-size: clamp(.98rem, 3.4vmin, 1.12rem); line-height: 1.45; color: var(--muted); }
+.test-prep-btn { display: block; margin: 2px auto 8px; }
+.test-prep-note { max-width: 440px; margin: 0 auto 14px; font-size: .92rem; line-height: 1.4; color: var(--muted); text-align: center; }
 
     .primary, .secondary {
       width: min(100%, 360px); min-height: 52px; border: 0; border-radius: 16px; font-weight: 850; cursor: pointer;
@@ -178,7 +180,7 @@
     }
     .progress { display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .q-count { font-weight: 850; color: var(--muted); font-size: .85rem; letter-spacing: .05em; text-transform: uppercase; }
-    .dots { display: flex; gap: 5px; }
+    .dots { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
     .dots i { width: 11px; height: 11px; border-radius: 50%; background: #dfe5ec; }
     .dots i.now { background: #b9a6ff; }
     .dots i.good { background: var(--green); }
@@ -356,6 +358,8 @@
           <p class="eyebrow">📚 Mes leçons de français</p>
           <h1>Choisis ta leçon</h1>
           <p class="intro-copy">Lis la leçon ou écoute-la, puis joue pour montrer que tu as bien compris.</p>
+          <button class="primary test-prep-btn" id="testPrepBtn" type="button">📝 Préparation au test</button>
+          <p class="test-prep-note">Un grand jeu avec des questions des leçons 16 à 22 : la conjugaison, le présent des verbes en -er, les familles de mots, être, avoir, aller, faire, dire et venir.</p>
           <div class="lesson-grid" id="lessonGrid"></div>
         </div>
 
@@ -653,6 +657,23 @@
           { t: "__Exemple__ : Mes cousins viennent dîner à la maison.", cls: "ex" }
         ] },
     ];
+
+    /* Test preparation: one mixed game over lessons 16-22. The lesson object
+       below is the recap page shown by "Revoir la leçon" during the test. */
+    const TEST_PREP = { id: "testprep", n: "📝", title: "Préparation au test · leçons 16 à 22", c: "#7c4dff",
+      text: [
+        "==Pour réviser avant le test, revois les leçons 16 à 22.==",
+        "**La conjugaison** : le verbe change selon la personne. Pour trouver l’infinitif, je dis « il faut… ».",
+        "**Le présent des verbes en -er** : je …e, tu …es, il …e, nous …ons, vous …ez, ils …ent. __Exemple__ : je saute, tu sautes, ils sautent.",
+        "**Les familles de mots** : des mots de la même famille ont le même radical. On ajoute un préfixe devant le radical ou un suffixe après.",
+        "**Être** : je suis, tu es, il est, nous sommes, vous êtes, ils sont.",
+        "**Avoir** : j’ai, tu as, il a, nous avons, vous avez, ils ont.",
+        "**Aller** : je vais, tu vas, il va, nous allons, vous allez, ils vont.",
+        "**Faire** : je fais, tu fais, il fait, nous faisons, vous faites, ils font. **Dire** : je dis, tu dis, il dit, nous disons, vous dites, ils disent.",
+        "**Venir** : je viens, tu viens, il vient, nous venons, vous venez, ils viennent."
+      ] };
+    const TEST_PREP_BANKS = ["l16", "present", "l17", "l18", "l19", "l20", "l21", "l22"];
+    const TEST_PREP_PER_BANK = 3; // 3 questions per lesson = 24 questions
 
     /* =====================================================================
        QUESTION BANKS
@@ -1145,7 +1166,7 @@
     function saveBest(b) { try { localStorage.setItem(STORE_BEST, JSON.stringify(b)); } catch (e) {} }
     let best = loadBest();
     let soundOn = (() => { try { return localStorage.getItem(STORE_SOUND) !== "off"; } catch (e) { return true; } })();
-    const starsFor = (score) => score >= ROUND ? 3 : score >= ROUND - 2 ? 2 : score >= ROUND / 2 ? 1 : 0;
+    const starsFor = (score, total = ROUND) => score >= total ? 3 : score >= Math.ceil(total * 0.75) ? 2 : score >= total / 2 ? 1 : 0;
     const starHTML = (n) => "★".repeat(n) + `<span class="off">${"★".repeat(3 - n)}</span>`;
 
     /* ---------- speech ---------- */
@@ -1356,8 +1377,12 @@
     function startGame() {
       if (!lesson) return;
       stopReading(); clearReaction();
-      const bank = BANKS[lesson.id]();
-      round = shuffle(bank).slice(0, Math.min(ROUND, bank.length));
+      if (lesson.id === "testprep") {
+        round = shuffle(TEST_PREP_BANKS.flatMap((id) => shuffle(BANKS[id]()).slice(0, TEST_PREP_PER_BANK)));
+      } else {
+        const bank = BANKS[lesson.id]();
+        round = shuffle(bank).slice(0, Math.min(ROUND, bank.length));
+      }
       qi = 0; results = []; mistakes = []; lastAsk = "";
       showOnly("gameScreen");
       showQuestion();
@@ -1663,7 +1688,7 @@
       const score = results.filter(Boolean).length;
       const prev = best[lesson.id];
       if (prev == null || score > prev) { best[lesson.id] = score; saveBest(best); }
-      const stars = starsFor(score);
+      const stars = starsFor(score, round.length);
       $("trophy").textContent = score === round.length ? "🏆" : stars >= 2 ? "🌟" : stars === 1 ? "💪" : "📖";
       $("endLesson").textContent = /^\d+$/.test(lesson.n) ? `Leçon ${lesson.n} · ${lesson.title}` : lesson.title;
       $("endScore").textContent = `${score} / ${round.length}` + (score === round.length ? " — parfait !" : "");
@@ -1783,6 +1808,7 @@
     });
     $("readBtn").addEventListener("click", () => toggleRead(lessonUnits));
     $("playBtn").addEventListener("click", startGame);
+    $("testPrepBtn").addEventListener("click", () => { lesson = TEST_PREP; startGame(); });
     $("lessonHome").addEventListener("click", goHome);
     $("qStage").addEventListener("click", onTapWord);
     $("gSay").addEventListener("click", sayQuestion);
