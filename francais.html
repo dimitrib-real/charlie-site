@@ -576,7 +576,82 @@
           { t: "__Exemple__ : **lait** = le liquide que l’on boit ; **laid** = qui n’est pas beau. Ils ne sont **pas de la même famille**.", cls: "ex",
             s: "Exemple : le lait, c’est le liquide que l’on boit. Laid, c’est ce qui n’est pas beau. Ils ne sont pas de la même famille." },
           { t: "__À retenir__ : ++**Radical**++ : partie commune des mots d’une même famille. ++**Préfixe**++ : se place avant le radical. ++**Suffixe**++ : se place après le radical.", cls: "box" }
-        ] }
+        ] },
+      { id: "l18", n: "18", title: "Le verbe être au présent", c: "#ff8a4c",
+        text: [
+          "Au présent, le verbe **être** change selon la personne :",
+          { table: [
+            ["Je", "suis", "Je suis"],
+            ["Tu", "es", "Tu es"],
+            ["Il, elle", "est", "Il, elle est"],
+            ["Nous", "sommes", "Nous sommes"],
+            ["Vous", "êtes", "Vous êtes"],
+            ["Ils, elles", "sont", "Ils, elles sont"]
+          ] },
+          { t: "__Exemple__ : Je suis en CE1. Nous sommes en classe.", cls: "ex" }
+        ] },
+      { id: "l19", n: "19", title: "Le verbe avoir au présent", c: "#f5a300",
+        text: [
+          "Au présent, le verbe **avoir** change selon la personne :",
+          { table: [
+            ["J’", "ai", "J’ai"],
+            ["Tu", "as", "Tu as"],
+            ["Il, elle", "a", "Il, elle a"],
+            ["Nous", "avons", "Nous avons"],
+            ["Vous", "avez", "Vous avez"],
+            ["Ils, elles", "ont", "Ils, elles ont"]
+          ] },
+          { t: "__Exemple__ : Martha a un poisson rouge.", cls: "ex" }
+        ] },
+      { id: "l20", n: "20", title: "Le verbe aller au présent", c: "#2d9d78",
+        text: [
+          "Au présent, le verbe **aller** change selon la personne :",
+          { table: [
+            ["Je", "vais", "Je vais"],
+            ["Tu", "vas", "Tu vas"],
+            ["Il, elle", "va", "Il, elle va"],
+            ["Nous", "allons", "Nous allons"],
+            ["Vous", "allez", "Vous allez"],
+            ["Ils, elles", "vont", "Ils, elles vont"]
+          ] },
+          { t: "__Exemple__ : Nous allons à la piscine le mercredi.", cls: "ex" }
+        ] },
+      { id: "l21", n: "21", title: "Les verbes faire et dire au présent", c: "#36b9c4",
+        text: [
+          "Au présent, les verbes **faire** et **dire** changent selon la personne :",
+          "**Faire**",
+          { table: [
+            ["Je", "fais", "Je fais"],
+            ["Tu", "fais", "Tu fais"],
+            ["Il, elle", "fait", "Il, elle fait"],
+            ["Nous", "faisons", "Nous faisons"],
+            ["Vous", "faites", "Vous faites"],
+            ["Ils, elles", "font", "Ils, elles font"]
+          ] },
+          "**Dire**",
+          { table: [
+            ["Je", "dis", "Je dis"],
+            ["Tu", "dis", "Tu dis"],
+            ["Il, elle", "dit", "Il, elle dit"],
+            ["Nous", "disons", "Nous disons"],
+            ["Vous", "dites", "Vous dites"],
+            ["Ils, elles", "disent", "Ils, elles disent"]
+          ] },
+          { t: "__Exemple__ : Nous faisons la vaisselle quand maman dit qu’elle est fatiguée.", cls: "ex" }
+        ] },
+      { id: "l22", n: "22", title: "Le verbe venir au présent", c: "#4c6ef5",
+        text: [
+          "Au présent, le verbe **venir** change selon la personne :",
+          { table: [
+            ["Je", "viens", "Je viens"],
+            ["Tu", "viens", "Tu viens"],
+            ["Il, elle", "vient", "Il, elle vient"],
+            ["Nous", "venons", "Nous venons"],
+            ["Vous", "venez", "Vous venez"],
+            ["Ils, elles", "viennent", "Ils, elles viennent"]
+          ] },
+          { t: "__Exemple__ : Mes cousins viennent dîner à la maison.", cls: "ex" }
+        ] },
     ];
 
     /* =====================================================================
@@ -896,8 +971,114 @@
         ch("lait · laid", "non", ["oui", "non"], { ask: "Ces deux mots sont-ils de la même famille ?", keep: true, note: "Le lait se boit ; laid veut dire « pas beau »." })
       ];
     }
+    function bankL18() {
+      const c = (p, a, opts) => ch(p, a, opts, { ask: "Conjugue le verbe être au présent." });
+      return [
+        c("Je ___ en CE1. (être)", "suis", ["suis", "es", "est", "sommes"]),
+        c("Tu ___ en classe. (être)", "es", ["es", "suis", "est", "êtes"]),
+        c("Il ___ fatigué. (être)", "est", ["est", "es", "suis", "sont"]),
+        c("Elle ___ contente. (être)", "est", ["est", "es", "sommes", "sont"]),
+        c("Nous ___ en classe. (être)", "sommes", ["sommes", "êtes", "sont", "suis"]),
+        c("Vous ___ prêts ? (être)", "êtes", ["êtes", "sommes", "sont", "es"]),
+        c("Ils ___ dans le jardin. (être)", "sont", ["sont", "sommes", "êtes", "est"]),
+        c("Elles ___ à la maison. (être)", "sont", ["sont", "sommes", "êtes", "suis"]),
+        c("Je ___ un élève de CE1. (être)", "suis", ["suis", "es", "est", "êtes"]),
+        c("Tu ___ mon ami. (être)", "es", ["es", "suis", "est", "sommes"]),
+        c("Nous ___ des amis. (être)", "sommes", ["sommes", "sont", "êtes", "es"]),
+        c("Vous ___ gentils. (être)", "êtes", ["êtes", "sommes", "sont", "suis"]),
+        c("Il ___ à Paris. (être)", "est", ["est", "es", "suis", "sont"]),
+        c("Ils ___ contents. (être)", "sont", ["sont", "sommes", "êtes", "est"]),
+        c("Elle ___ en CE1. (être)", "est", ["est", "es", "suis", "sommes"]),
+        c("Nous ___ en CE1. (être)", "sommes", ["sommes", "êtes", "sont", "es"])
+      ];
+    }
+    function bankL19() {
+      const c = (p, a, opts) => ch(p, a, opts, { ask: "Conjugue le verbe avoir au présent." });
+      return [
+        c("J’___ un cartable. (avoir)", "ai", ["ai", "as", "a", "avons"]),
+        c("Tu ___ un vélo. (avoir)", "as", ["as", "ai", "a", "avez"]),
+        c("Il ___ un chien. (avoir)", "a", ["a", "as", "ai", "ont"]),
+        c("Elle ___ une poupée. (avoir)", "a", ["a", "as", "avons", "ont"]),
+        c("Nous ___ un jardin. (avoir)", "avons", ["avons", "avez", "ont", "ai"]),
+        c("Vous ___ des crayons. (avoir)", "avez", ["avez", "avons", "ont", "as"]),
+        c("Ils ___ un ballon. (avoir)", "ont", ["ont", "avons", "avez", "a"]),
+        c("Elles ___ des fleurs. (avoir)", "ont", ["ont", "avons", "avez", "as"]),
+        c("Martha ___ un poisson rouge. (avoir)", "a", ["a", "as", "ai", "ont"]),
+        c("J’___ faim. (avoir)", "ai", ["ai", "as", "a", "avez"]),
+        c("Tu ___ raison. (avoir)", "as", ["as", "ai", "a", "ont"]),
+        c("Nous ___ une classe. (avoir)", "avons", ["avons", "avez", "ont", "as"]),
+        c("Vous ___ un livre. (avoir)", "avez", ["avez", "avons", "ont", "ai"]),
+        c("Ils ___ une voiture. (avoir)", "ont", ["ont", "avons", "avez", "a"]),
+        c("Elle ___ un chat. (avoir)", "a", ["a", "as", "ai", "avez"]),
+        c("J’___ un poisson rouge. (avoir)", "ai", ["ai", "as", "a", "ont"])
+      ];
+    }
+    function bankL20() {
+      const c = (p, a, opts) => ch(p, a, opts, { ask: "Conjugue le verbe aller au présent." });
+      return [
+        c("Je ___ à l’école. (aller)", "vais", ["vais", "vas", "va", "allons"]),
+        c("Tu ___ à la piscine. (aller)", "vas", ["vas", "vais", "va", "allez"]),
+        c("Il ___ au parc. (aller)", "va", ["va", "vas", "vais", "vont"]),
+        c("Elle ___ chez sa mamie. (aller)", "va", ["va", "vas", "allons", "vont"]),
+        c("Nous ___ à la piscine le mercredi. (aller)", "allons", ["allons", "allez", "vont", "vais"]),
+        c("Vous ___ au cinéma. (aller)", "allez", ["allez", "allons", "vont", "vas"]),
+        c("Ils ___ à la plage. (aller)", "vont", ["vont", "allons", "allez", "va"]),
+        c("Elles ___ au marché. (aller)", "vont", ["vont", "allons", "allez", "vas"]),
+        c("Je ___ à Paris. (aller)", "vais", ["vais", "vas", "va", "allez"]),
+        c("Tu ___ à la cantine. (aller)", "vas", ["vas", "vais", "va", "vont"]),
+        c("Nous ___ en classe. (aller)", "allons", ["allons", "allez", "vont", "vas"]),
+        c("Vous ___ à la maison. (aller)", "allez", ["allez", "allons", "vont", "vais"]),
+        c("Ils ___ à la fête. (aller)", "vont", ["vont", "allons", "allez", "va"]),
+        c("Elle ___ au jardin. (aller)", "va", ["va", "vas", "vais", "allez"]),
+        c("Nous ___ au parc. (aller)", "allons", ["allons", "allez", "vont", "vas"]),
+        c("Tu ___ au cinéma. (aller)", "vas", ["vas", "vais", "va", "allons"])
+      ];
+    }
+    function bankL21() {
+      const c = (p, a, opts) => ch(p, a, opts, { ask: "Conjugue le verbe au présent." });
+      return [
+        c("Je ___ un gâteau. (faire)", "fais", ["fais", "fait", "faisons", "font"]),
+        c("Tu ___ tes devoirs. (faire)", "fais", ["fais", "fait", "faites", "font"]),
+        c("Il ___ du vélo. (faire)", "fait", ["fait", "fais", "faisons", "font"]),
+        c("Nous ___ la vaisselle. (faire)", "faisons", ["faisons", "faites", "font", "fais"]),
+        c("Vous ___ attention. (faire)", "faites", ["faites", "faisons", "font", "fait"]),
+        c("Ils ___ un dessin. (faire)", "font", ["font", "faisons", "faites", "fait"]),
+        c("Elles ___ la cuisine. (faire)", "font", ["font", "faisons", "faites", "fais"]),
+        c("Je ___ bonjour. (dire)", "dis", ["dis", "dit", "disons", "disent"]),
+        c("Tu ___ merci. (dire)", "dis", ["dis", "dit", "dites", "disent"]),
+        c("Elle ___ une histoire. (dire)", "dit", ["dit", "dis", "disons", "disent"]),
+        c("Nous ___ la vérité. (dire)", "disons", ["disons", "dites", "disent", "dis"]),
+        c("Vous ___ bonsoir. (dire)", "dites", ["dites", "disons", "disent", "dit"]),
+        c("Ils ___ au revoir. (dire)", "disent", ["disent", "disons", "dites", "dit"]),
+        c("Maman ___ qu’elle est fatiguée. (dire)", "dit", ["dit", "dis", "disons", "disent"]),
+        c("Je ___ un gâteau : quel verbe ?", "faire", ["faire", "dire", "aller", "venir"]),
+        c("Je ___ bonjour : quel verbe ?", "dire", ["dire", "faire", "aller", "venir"])
+      ];
+    }
+    function bankL22() {
+      const c = (p, a, opts) => ch(p, a, opts, { ask: "Conjugue le verbe venir au présent." });
+      return [
+        c("Je ___ à l’école. (venir)", "viens", ["viens", "vient", "venons", "viennent"]),
+        c("Tu ___ avec moi. (venir)", "viens", ["viens", "vient", "venez", "viennent"]),
+        c("Il ___ demain. (venir)", "vient", ["vient", "viens", "venons", "viennent"]),
+        c("Elle ___ à la maison. (venir)", "vient", ["vient", "viens", "venez", "viennent"]),
+        c("Nous ___ à Paris. (venir)", "venons", ["venons", "venez", "viennent", "viens"]),
+        c("Vous ___ dîner. (venir)", "venez", ["venez", "venons", "viennent", "vient"]),
+        c("Ils ___ à la fête. (venir)", "viennent", ["viennent", "venons", "venez", "vient"]),
+        c("Mes cousins ___ dîner à la maison. (venir)", "viennent", ["viennent", "venons", "venez", "viens"]),
+        c("Je ___ de la piscine. (venir)", "viens", ["viens", "vient", "venons", "venez"]),
+        c("Tu ___ chez moi. (venir)", "viens", ["viens", "vient", "venons", "viennent"]),
+        c("Nous ___ vous voir. (venir)", "venons", ["venons", "venez", "viennent", "vient"]),
+        c("Vous ___ avec nous. (venir)", "venez", ["venez", "venons", "viennent", "viens"]),
+        c("Elles ___ à l’école. (venir)", "viennent", ["viennent", "venons", "venez", "vient"]),
+        c("Il ___ en voiture. (venir)", "vient", ["vient", "viens", "venons", "venez"]),
+        c("Nous ___ à l’école. (venir)", "venons", ["venons", "venez", "viennent", "viens"]),
+        c("Tu ___ à la maison. (venir)", "viens", ["viens", "vient", "venons", "venez"])
+      ];
+    }
     const BANKS = { l1: bankL1, l2: bankL2, l3: bankL3, l4: bankL4, l5: bankL5, l6: bankL6, l7: bankL7, l8: bankL8, l9: bankL9,
-      l10: bankL10, l11: bankL11, l12: bankL12, l13: bankL13, l14: bankL14, l15: bankL15, l16: bankL16, present: bankPresent, l17: bankL17 };
+      l10: bankL10, l11: bankL11, l12: bankL12, l13: bankL13, l14: bankL14, l15: bankL15, l16: bankL16, present: bankPresent, l17: bankL17,
+      l18: bankL18, l19: bankL19, l20: bankL20, l21: bankL21, l22: bankL22 };
     const ROUND = 8;
 
     /* =====================================================================
