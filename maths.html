@@ -19,6 +19,7 @@
       --green: #2d9d78;
       --red: #c9463d;
       --shadow: 0 18px 48px rgba(25, 50, 74, .14);
+      --cursive: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
     }
 
     * { box-sizing: border-box; }
@@ -75,13 +76,18 @@
       background: linear-gradient(145deg, var(--aqua), #66e0d4);
       box-shadow: 0 6px 0 rgba(31, 155, 143, .3); transform: rotate(-3deg);
     }
+    .icon-btn {
+      width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(22, 50, 79, .1);
+      background: rgba(255, 255, 255, .75); box-shadow: 0 5px 16px rgba(46, 37, 98, .08);
+      font-size: 1.05rem; cursor: pointer;
+    }
 
     main { flex: 1 1 auto; min-height: 0; display: flex; }
 
     .panel {
       position: relative; flex: 1 1 auto; min-height: 0; width: 100%;
       display: flex; flex-direction: column;
-      padding: clamp(16px, 3.4vmin, 34px);
+      padding: clamp(14px, 3vmin, 30px);
       border: 3px solid rgba(255, 255, 255, .86); border-radius: 28px;
       background: rgba(255, 255, 255, .9); box-shadow: var(--shadow); overflow: hidden;
     }
@@ -98,7 +104,7 @@
       position: relative; z-index: 1; flex: 1 1 auto; min-height: 0; width: 100%;
       display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
     }
-    .screen.scrolly { justify-content: flex-start; overflow-y: auto; }
+    .screen.scrolly { justify-content: flex-start; overflow-y: auto; padding-bottom: 8px; }
     .hidden { display: none !important; }
 
     h1 {
@@ -121,22 +127,22 @@
     .link-btn { border: 0; background: none; color: var(--aqua-dark); font-weight: 800; cursor: pointer; padding: 8px 10px; border-radius: 12px; margin-top: 8px; }
 
     /* section menu */
-    .msec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 520px; margin: 6px auto 0; }
+    .msec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 560px; margin: 6px auto 0; }
     .msec-tile {
-      position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
-      padding: 20px 18px 18px; border-radius: 24px; background: rgba(255, 255, 255, .92); border: 3px solid #fff;
+      position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+      padding: 16px 16px 14px; border-radius: 24px; background: rgba(255, 255, 255, .92); border: 3px solid #fff;
       box-shadow: 0 14px 34px rgba(25, 50, 74, .12); text-align: left; cursor: pointer;
       color: var(--ink); font: inherit; transition: transform .16s ease, box-shadow .16s ease;
     }
     .msec-tile:not(.soon):hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(25, 50, 74, .2); }
     .msec-tile:not(.soon):active { transform: translateY(-1px); }
     .msec-icon {
-      display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 6px; border-radius: 16px;
-      font-size: 1.7rem; background: var(--tile); box-shadow: 0 6px 0 rgba(25, 50, 74, .1);
+      display: grid; place-items: center; width: 50px; height: 50px; margin-bottom: 5px; border-radius: 16px;
+      font-size: 1.6rem; background: var(--tile); box-shadow: 0 6px 0 rgba(25, 50, 74, .1);
     }
-    .msec-name { font-size: 1.2rem; font-weight: 850; letter-spacing: -.02em; }
-    .msec-sub { color: var(--muted); font-weight: 750; font-size: .9rem; }
-    .msec-cta { margin-top: 4px; font-weight: 850; color: var(--tile); }
+    .msec-name { font-size: 1.12rem; font-weight: 850; letter-spacing: -.02em; }
+    .msec-sub { color: var(--muted); font-weight: 750; font-size: .88rem; }
+    .msec-cta { margin-top: 3px; font-weight: 850; color: var(--tile); }
     .msec-badge {
       position: absolute; top: 12px; right: 12px; padding: 4px 10px; border-radius: 999px;
       background: #eef3f7; color: var(--muted); font-weight: 800; font-size: .68rem; text-transform: uppercase; letter-spacing: .05em;
@@ -156,7 +162,7 @@
     }
     .num-btn:active { transform: translateY(2px); }
 
-    /* quiz */
+    /* quiz (compléments / addition) */
     #quizScreen { justify-content: space-between; }
     .quiz-progress { flex: 0 0 auto; }
     .eq-wrap { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; width: 100%; }
@@ -188,26 +194,31 @@
     /* wrong-answer feedback (replaces the keypad in place, like Français) */
     .quiz-feedback {
       flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-      width: min(100%, 360px); margin: 8px auto 0;
+      width: min(100%, 460px); margin: 8px auto 0;
     }
-    .fb { margin: 0; font-weight: 850; font-size: clamp(.98rem, 3.6vmin, 1.12rem); line-height: 1.35; text-align: center; }
+    .fb { margin: 0; font-weight: 850; font-size: clamp(.98rem, 3.6vmin, 1.12rem); line-height: 1.4; text-align: center; }
     .fb.bad { color: var(--red); }
     .fb .ans { color: var(--ink); }
+    .fb .method { display: block; margin-top: 4px; color: var(--muted); font-weight: 750; font-size: .95em; }
     .quiz-feedback .primary { min-height: 50px; }
 
     /* results */
-    #resultsScreen { justify-content: flex-start; }
+    #resultsScreen, #endScreen { justify-content: flex-start; }
     .trophy { display: block; margin: 4px auto 6px; font-size: clamp(3.2rem, 12vmin, 5rem); animation: trophyPop .75s cubic-bezier(.2,.9,.3,1.35) both; }
     .result-score { margin: 4px auto 0; color: var(--aqua-dark); font-size: clamp(1.5rem, 6.5vmin, 2.3rem); font-weight: 950; }
+    .stars-big { font-size: clamp(1.8rem, 7vmin, 2.6rem); letter-spacing: 4px; color: #f5b301; line-height: 1.2; }
+    .stars-big .off { color: #dfe4ea; }
     .err-block { flex: 1 1 auto; min-height: 0; width: min(100%, 520px); margin: 12px auto 8px; display: flex; flex-direction: column; }
     .err-head { flex: 0 0 auto; margin: 0 0 10px; font-weight: 850; color: var(--ink); font-size: 1rem; }
     .err-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 2px; }
     .err-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
       padding: 9px 13px; border-radius: 14px; background: #ffeef1; border: 2px solid rgba(217, 59, 112, .18);
+      text-align: left;
     }
-    .err-eq { font-weight: 900; font-size: clamp(1.05rem, 3.6vmin, 1.3rem); color: var(--ink); }
+    .err-eq { font-weight: 900; font-size: clamp(1rem, 3.4vmin, 1.2rem); color: var(--ink); }
     .err-given { color: var(--coral-dark); font-weight: 800; font-size: .92rem; }
+    .err-method { flex-basis: 100%; color: var(--muted); font-weight: 700; font-size: .9rem; }
     .result-actions { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; width: 100%; padding-top: 6px; }
 
     .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
@@ -217,6 +228,178 @@
     }
     @keyframes trophyPop { from { opacity: 0; transform: scale(.45) rotate(-16deg); } }
     @keyframes confettiFall { to { transform: translateY(720px) rotate(700deg); } }
+
+    /* ---- lesson (notebook page, like Sciences) ---- */
+    #lessonScreen { justify-content: flex-start; }
+    .lesson-scroll {
+      flex: 1 1 auto; min-height: 0; width: min(100%, 560px); overflow-y: auto; text-align: left;
+      padding: 18px 20px 14px; border-radius: 18px; border: 2px solid rgba(22, 50, 79, .08);
+      background:
+        repeating-linear-gradient(to bottom, transparent 0 33px, rgba(108, 92, 231, .14) 33px 34px),
+        linear-gradient(to right, transparent 0 34px, rgba(255, 93, 143, .35) 34px 36px, transparent 36px),
+        #fffdf4;
+    }
+    .lesson-text { font-family: var(--cursive); color: #1c2a3a; font-size: clamp(.98rem, 3.6vmin, 1.18rem); line-height: 1.95; }
+    .lesson-text h2 { margin: 0 0 8px; text-align: center; font-size: clamp(1.15rem, 4.4vmin, 1.45rem); text-decoration: underline; text-underline-offset: 5px; }
+    .lesson-text .lline { margin: 0 0 6px; padding: 0 8px; border-radius: 10px; cursor: pointer; transition: background .2s; }
+    .lesson-text .lline.ex { padding-left: 22px; }
+    .lesson-text .lline.li::before { content: "•"; margin-right: 8px; }
+    .lesson-text .lline.reading { background: #fff0b8; }
+    .lesson-text b { color: #08121e; }
+    .lesson-text u { text-underline-offset: 5px; }
+    .lesson-text mark { color: inherit; padding: 0 3px; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .lesson-text mark.m1 { background: #ffd9a8; }
+    .lesson-text mark.m2 { background: #b8ecff; }
+    .lesson-text mark.m3 { background: #ffc2d9; }
+    .lesson-text mark.m4 { background: #c6f2c0; }
+    .lesson-text .lbox { margin: 10px 0 6px; padding: 6px 4px; border: 2px solid #1c2a3a; border-radius: 8px; text-align: center; }
+    .lesson-actions { flex: 0 0 auto; display: flex; gap: 10px; width: min(100%, 460px); padding-top: 12px; }
+    .lesson-actions button { flex: 1; width: auto; margin-top: 0; }
+    .activity-list { flex: 0 0 auto; display: flex; flex-direction: column; gap: 9px; width: min(100%, 460px); padding-top: 12px; max-height: 42%; overflow-y: auto; }
+    .abtn {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      min-height: 54px; padding: 10px 16px; border-radius: 16px; border: 3px solid #fff;
+      background: rgba(255, 255, 255, .95); box-shadow: 0 8px 20px rgba(25, 50, 74, .1);
+      color: var(--ink); font-weight: 850; font-size: 1.02rem; cursor: pointer; text-align: left;
+    }
+    .abtn:active { transform: translateY(2px); }
+    .abtn .lstars { font-size: .92rem; letter-spacing: 1px; color: #f5b301; white-space: nowrap; }
+    .abtn .lstars .off { color: #d9dee6; }
+
+    /* ---- generic game ---- */
+    #gameScreen { justify-content: flex-start; }
+    .game-top { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; width: 100%; }
+    .chip-btn {
+      border: 2px solid rgba(22, 50, 79, .1); background: #fff; color: var(--ink);
+      border-radius: 999px; padding: 7px 13px; font-weight: 850; cursor: pointer; font-size: .9rem;
+    }
+    .progress { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .q-count { font-weight: 850; color: var(--muted); font-size: .88rem; }
+    .dots { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
+    .dots i { width: 9px; height: 9px; border-radius: 50%; background: #dfe4ea; }
+    .dots i.now { background: var(--aqua); transform: scale(1.3); }
+    .dots i.ok { background: var(--green); }
+    .dots i.bad { background: var(--red); }
+    .q-ask { flex: 0 0 auto; margin: 14px 0 6px; font-size: clamp(1.15rem, 4.6vmin, 1.55rem); font-weight: 900; line-height: 1.3; text-wrap: balance; }
+    .q-stage { flex: 1 1 auto; min-height: 0; width: 100%; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 6px 2px; }
+    .q-foot { flex: 0 0 auto; width: 100%; display: flex; flex-direction: column; align-items: center; min-height: 8px; }
+    .big-expr { font-size: clamp(1.9rem, 8vmin, 3.4rem); font-weight: 950; letter-spacing: -.01em; line-height: 1.25; }
+    .mid-expr { font-size: clamp(1.35rem, 5.6vmin, 2.1rem); font-weight: 900; line-height: 1.35; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; width: min(100%, 480px); }
+    .choices.one-col { grid-template-columns: 1fr; }
+    .choices.three { grid-template-columns: repeat(3, 1fr); }
+    .choice-btn {
+      min-height: 58px; padding: 10px 12px; border-radius: 16px; border: 3px solid #fff;
+      background: rgba(255, 255, 255, .95); box-shadow: 0 8px 20px rgba(25, 50, 74, .1);
+      color: var(--ink); font-weight: 900; font-size: clamp(1.05rem, 4.2vmin, 1.4rem); cursor: pointer;
+    }
+    .choice-btn:active { transform: translateY(2px); }
+    .choice-btn.picked-ok { background: #dff8ec; border-color: var(--green); color: var(--green); }
+    .choice-btn.picked-bad { background: #ffe5ea; border-color: var(--red); color: var(--red); }
+    .choice-btn.reveal { background: #dff8ec; border-color: var(--green); color: var(--green); }
+    .choice-btn:disabled { cursor: default; opacity: .92; }
+    .sign-btn { font-size: clamp(2rem, 9vmin, 3rem); min-height: 76px; }
+
+    /* base-ten blocks */
+    .blocks { display: flex; align-items: flex-end; justify-content: center; gap: clamp(10px, 3vmin, 22px); flex-wrap: wrap; }
+    .block-group { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; max-width: 300px; align-items: flex-end; }
+    .centaine {
+      width: clamp(62px, 17vmin, 92px); aspect-ratio: 1; border: 2.5px solid var(--purple); border-radius: 4px;
+      background:
+        repeating-linear-gradient(to right, rgba(124, 77, 255, .35) 0 1.5px, transparent 1.5px 10%),
+        repeating-linear-gradient(to bottom, rgba(124, 77, 255, .35) 0 1.5px, transparent 1.5px 10%),
+        #efeaff;
+    }
+    .dizaine {
+      width: clamp(13px, 3.6vmin, 19px); height: clamp(62px, 17vmin, 92px); border: 2.5px solid var(--aqua-dark); border-radius: 4px;
+      background: repeating-linear-gradient(to bottom, rgba(31, 155, 143, .4) 0 1.5px, transparent 1.5px 10%), #dcf7f2;
+    }
+    .unite { width: clamp(13px, 3.6vmin, 19px); aspect-ratio: 1; border: 2.5px solid var(--coral-dark); border-radius: 4px; background: #ffe3ec; }
+    .build-count { font-weight: 900; font-size: 1.05rem; color: var(--muted); }
+    .build-btns { display: flex; gap: 9px; flex-wrap: wrap; justify-content: center; }
+    .build-btn {
+      min-height: 52px; padding: 8px 15px; border-radius: 15px; border: 3px solid #fff;
+      background: #fff; box-shadow: 0 6px 16px rgba(25, 50, 74, .12); color: var(--ink);
+      font-weight: 900; font-size: 1rem; cursor: pointer;
+    }
+    .build-btn:active { transform: translateY(2px); }
+    .build-btn:disabled { opacity: .45; cursor: default; }
+
+    /* tableau des nombres */
+    .tableau { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; width: min(100%, 520px); }
+    .tab-cell {
+      min-height: clamp(30px, 7.4vmin, 44px); border-radius: 8px; border: 2px solid rgba(22, 50, 79, .08);
+      background: #fff; color: var(--ink); font-weight: 850; font-size: clamp(.82rem, 3.2vmin, 1.05rem); cursor: pointer; padding: 2px 0;
+    }
+    .tab-cell.diz { background: #e6fbf7; color: var(--aqua-dark); }
+    .tab-cell.hl { background: var(--sun); border-color: #e0a800; transform: scale(1.12); z-index: 1; }
+    .tab-cell.picked-ok { background: #dff8ec; border-color: var(--green); color: var(--green); }
+    .tab-cell.picked-bad { background: #ffe5ea; border-color: var(--red); color: var(--red); }
+    .tab-cell:disabled { cursor: default; }
+
+    /* ranger */
+    .ranger-slots { display: flex; gap: 9px; justify-content: center; align-items: center; flex-wrap: wrap; min-height: 64px; }
+    .ranger-slot {
+      min-width: 64px; min-height: 58px; padding: 8px 10px; border-radius: 15px;
+      border: 3px dashed rgba(124, 77, 255, .45); background: #f1eefc; color: var(--purple);
+      font-weight: 950; font-size: 1.4rem; display: grid; place-items: center;
+    }
+    .ranger-slot.filled { border-style: solid; background: #fff; color: var(--ink); cursor: pointer; }
+    .ranger-sign { font-weight: 950; font-size: 1.5rem; color: var(--muted); }
+    .ranger-pool { display: flex; gap: 11px; justify-content: center; flex-wrap: wrap; }
+    .ranger-chip {
+      min-width: 72px; min-height: 60px; padding: 8px 14px; border-radius: 16px; border: 3px solid #fff;
+      background: #fff; box-shadow: 0 8px 20px rgba(25, 50, 74, .12); color: var(--ink);
+      font-weight: 950; font-size: 1.5rem; cursor: pointer;
+    }
+    .ranger-chip.used { opacity: .25; cursor: default; }
+
+    /* addition posée */
+    .coladd { display: grid; gap: 4px 10px; justify-content: center; font-weight: 950; }
+    .coladd .cell {
+      width: clamp(52px, 14vmin, 72px); height: clamp(52px, 14vmin, 72px);
+      display: grid; place-items: center; font-size: clamp(1.7rem, 6.5vmin, 2.5rem); border-radius: 12px;
+    }
+    .coladd .cell.head { height: auto; font-size: .82rem; color: var(--muted); font-weight: 850; text-transform: uppercase; letter-spacing: .04em; }
+    .coladd .cell.ret { height: clamp(34px, 9vmin, 46px); font-size: clamp(1.05rem, 4vmin, 1.4rem); color: var(--coral-dark); }
+    .coladd .cell.res { background: #f1eefc; border: 3px dashed rgba(124, 77, 255, .35); color: var(--purple); }
+    .coladd .cell.res.current { border-color: var(--purple); background: #fff; box-shadow: 0 0 0 4px rgba(124, 77, 255, .18); }
+    .coladd .cell.res.ok { background: #dff8ec; border: 3px solid var(--green); color: var(--green); }
+    .coladd .cell.res.bad { background: #ffe5ea; border: 3px solid var(--red); color: var(--red); }
+    .coladd .cell.ret.current { border: 3px dashed var(--coral); border-radius: 10px; background: #fff5f8; }
+    .coladd .cell.ret.ok { color: var(--green); }
+    .coladd .cell.ret.bad { color: var(--red); }
+    .coladd .line { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--ink); margin: 2px 0; }
+    .coladd .plus { color: var(--muted); }
+    .step-prompt { font-weight: 900; font-size: clamp(1.05rem, 4.2vmin, 1.3rem); color: var(--aqua-dark); min-height: 1.4em; }
+    .digit-pad { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; width: min(100%, 480px); }
+    .digit-btn {
+      width: clamp(48px, 12.5vmin, 62px); height: clamp(52px, 13vmin, 66px); border-radius: 15px;
+      border: 2px solid rgba(22, 50, 79, .08); background: #fff; box-shadow: 0 4px 0 rgba(22, 50, 79, .1);
+      color: var(--ink); font-size: clamp(1.3rem, 5vmin, 1.7rem); font-weight: 900; cursor: pointer;
+    }
+    .digit-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(22, 50, 79, .1); }
+
+    /* fractions */
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .12em; line-height: 1.05; }
+    .frac .num { padding: 0 .28em; border-bottom: .09em solid currentColor; }
+    .frac .den { padding: 0 .28em; }
+    .bande { display: flex; width: min(100%, 520px); height: clamp(58px, 15vmin, 84px); border: 3px solid var(--ink); border-radius: 10px; overflow: hidden; background: #fff; }
+    .bande .part {
+      flex: 1 1 0; border: 0; border-right: 2.5px solid var(--ink); background: #fff; cursor: pointer;
+      display: grid; place-items: center; font-weight: 900; color: var(--muted); font-size: clamp(.8rem, 3vmin, 1rem); padding: 0;
+    }
+    .bande .part:last-child { border-right: 0; }
+    .bande .part.colored { background: linear-gradient(160deg, #ffb3cd, var(--coral)); color: #fff; }
+    .bande .part:disabled { cursor: default; }
+    .bande-label { font-weight: 850; color: var(--muted); }
+
+    /* svg stages */
+    .svg-stage { width: min(100%, 560px); }
+    .svg-stage svg { width: 100%; height: auto; display: block; }
+    .tap-grad { cursor: pointer; }
+    .tap-grad circle { fill: transparent; }
+    .tap-grad:hover circle, .tap-grad:focus circle { fill: rgba(54, 209, 196, .35); }
 
     /* ---- reactions ---- */
     .reaction-layer { position: absolute; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; }
@@ -239,7 +422,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .trophy, .confetti i, .creature, .reaction-label { animation: none !important; }
-      .primary:active, .pad-btn:active, .num-btn:active { transform: none; }
+      .primary:active, .pad-btn:active, .num-btn:active, .digit-btn:active { transform: none; }
     }
 </style>
 </head>
@@ -248,7 +431,7 @@
     <header>
       <a class="home-link" href="index.html">← Accueil</a>
       <div class="brand"><span class="mark" aria-hidden="true">+</span> Mathématiques</div>
-      <span style="width:1px"></span>
+      <button class="icon-btn" id="soundToggle" type="button" aria-label="Couper le son" aria-pressed="true">🔊</button>
     </header>
 
     <main>
@@ -256,36 +439,11 @@
         <div class="reaction-layer" id="reactionLayer" aria-hidden="true"></div>
 
         <!-- section menu -->
-        <div class="screen" id="mathHome">
+        <div class="screen scrolly" id="mathHome">
           <p class="eyebrow">✨ Les maths de Charlie ✨</p>
           <h1>Choisis un exercice</h1>
-          <p class="intro-copy">Deux ateliers pour t’entraîner. D’autres arriveront bientôt&nbsp;!</p>
-          <div class="msec-grid">
-            <button class="msec-tile" id="goComp" type="button" style="--tile:#36d1c4">
-              <span class="msec-icon" aria-hidden="true">🧩</span>
-              <span class="msec-name">Les compléments</span>
-              <span class="msec-sub">4 + ? = 8</span>
-              <span class="msec-cta">Jouer →</span>
-            </button>
-            <button class="msec-tile" id="goAdd" type="button" style="--tile:#ff8a4c">
-              <span class="msec-icon" aria-hidden="true">➕</span>
-              <span class="msec-name">L’addition</span>
-              <span class="msec-sub">7 + 3 = ?</span>
-              <span class="msec-cta">Jouer →</span>
-            </button>
-            <div class="msec-tile soon" style="--tile:#ff5d8f" aria-disabled="true">
-              <span class="msec-badge">Bientôt</span>
-              <span class="msec-icon" aria-hidden="true">➖</span>
-              <span class="msec-name">La soustraction</span>
-              <span class="msec-sub">8 − 3 = ?</span>
-            </div>
-            <div class="msec-tile soon" style="--tile:#7c4dff" aria-disabled="true">
-              <span class="msec-badge">Bientôt</span>
-              <span class="msec-icon" aria-hidden="true">✖️</span>
-              <span class="msec-name">Les tables</span>
-              <span class="msec-sub">Multiplication</span>
-            </div>
-          </div>
+          <p class="intro-copy">Plein d’ateliers pour t’entraîner&nbsp;! Lis la leçon, puis joue.</p>
+          <div class="msec-grid" id="menuGrid"></div>
         </div>
 
         <!-- setup: complements -->
@@ -306,7 +464,7 @@
           <button class="link-btn" data-menu type="button">← Retour</button>
         </div>
 
-        <!-- quiz -->
+        <!-- quiz (compléments / addition) -->
         <div class="screen hidden" id="quizScreen">
           <p class="eyebrow quiz-progress" id="quizProgress">Question 1 / 9</p>
           <div class="eq-wrap">
@@ -324,7 +482,7 @@
           <button class="link-btn" id="quizMenuBtn" type="button">← Menu des maths</button>
         </div>
 
-        <!-- results -->
+        <!-- results (compléments / addition) -->
         <div class="screen hidden" id="resultsScreen">
           <div class="confetti" id="confetti" aria-hidden="true"></div>
           <p class="eyebrow">Terminé !</p>
@@ -342,13 +500,56 @@
           </div>
         </div>
 
+        <!-- lesson + activities -->
+        <div class="screen hidden" id="lessonScreen">
+          <div class="lesson-scroll" id="lessonScroll"></div>
+          <div class="lesson-actions">
+            <button class="secondary" id="readBtn" type="button">🔊 Écouter la leçon</button>
+          </div>
+          <div class="activity-list" id="activityList"></div>
+          <button class="link-btn" data-menu type="button">← Menu des maths</button>
+        </div>
+
+        <!-- generic game -->
+        <div class="screen hidden" id="gameScreen">
+          <div class="game-top">
+            <button class="chip-btn" id="gMenu" type="button">← Menu</button>
+            <div class="progress"><span class="q-count" id="qCount"></span><div class="dots" id="dots"></div></div>
+            <button class="chip-btn" id="gLesson" type="button" aria-label="Revoir la leçon">📖</button>
+            <button class="chip-btn" id="gSay" type="button" aria-label="Écouter la question">🔊</button>
+          </div>
+          <p class="q-ask" id="qAsk"></p>
+          <div class="q-stage" id="qStage"></div>
+          <div class="q-foot" id="qFoot"></div>
+        </div>
+
+        <!-- end of an atelier round -->
+        <div class="screen hidden" id="endScreen">
+          <div class="confetti" id="endConfetti" aria-hidden="true"></div>
+          <p class="eyebrow" id="endTitle">Terminé !</p>
+          <span class="trophy" aria-hidden="true">🏆</span>
+          <p class="result-score" id="endScore">0 / 0</p>
+          <div class="stars-big" id="endStars"></div>
+          <p class="intro-copy" id="endCopy"></p>
+          <div class="err-block hidden" id="endErrorBlock">
+            <p class="err-head" id="endErrorHead">Erreurs à revoir :</p>
+            <div class="err-list" id="endErrorList"></div>
+          </div>
+          <div class="result-actions">
+            <button class="primary" id="endReplay" type="button">Rejouer 🔄</button>
+            <button class="secondary" id="endActivities" type="button">🎲 Autres activités</button>
+            <button class="secondary" id="endLesson" type="button">📖 Revoir la leçon</button>
+            <button class="link-btn" data-menu type="button">← Menu des maths</button>
+          </div>
+        </div>
+
       </section>
     </main>
   </div>
 
   <script>
     const $ = (id) => document.getElementById(id);
-    const screens = ["mathHome", "setupComp", "setupAdd", "quizScreen", "resultsScreen"];
+    const screens = ["mathHome", "setupComp", "setupAdd", "quizScreen", "resultsScreen", "lessonScreen", "gameScreen", "endScreen"];
     function showOnly(id) { screens.forEach((s) => $(s).classList.toggle("hidden", s !== id)); syncHistory(id); }
 
     /* Browser Back: one history entry per subject visit. Entering a quiz
@@ -365,21 +566,135 @@
         else history.pushState({ screen: id }, "");
       } catch (e) {}
     }
-    function goHomeFromHistory() { goMenu(); }
-    /* Back to the Maths menu from inside the subject: if the current screen
-       has a history entry, step back to it (which also drops the entry, so
-       a later Back leaves the page); otherwise just show the menu. */
     function goMenu() {
       const cur = history.state && history.state.screen;
       if (cur && cur !== HOME_SCREEN) { try { history.back(); return; } catch (e) {} }
-      clearTimeout(advanceTimer); clearReaction(); showOnly(HOME_SCREEN);
+      clearTimeout(advanceTimer); clearReaction(); stopSpeak(); showOnly(HOME_SCREEN);
     }
     window.addEventListener("popstate", (e) => {
       const id = e.state && e.state.screen;
-      if (id && screens.includes(id)) { if (id === HOME_SCREEN) goHomeFromHistory(); else showOnly(id); }
-      else goHomeFromHistory();
+      clearTimeout(advanceTimer); clearReaction(); stopSpeak();
+      if (id && screens.includes(id)) showOnly(id);
+      else showOnly(HOME_SCREEN);
     });
 
+    /* ---------- sound / read-aloud ---------- */
+    const STORE_SOUND = "maths.sound.v1";
+    let soundOn = (() => { try { return localStorage.getItem(STORE_SOUND) !== "off"; } catch (e) { return true; } })();
+    function paintSound() {
+      const b = $("soundToggle");
+      b.textContent = soundOn ? "🔊" : "🔇";
+      b.setAttribute("aria-pressed", String(soundOn));
+      b.setAttribute("aria-label", soundOn ? "Couper le son" : "Mettre le son");
+    }
+    function stopSpeak() { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
+    function speak(text) {
+      if (!soundOn || !text) return;
+      try {
+        if (!window.speechSynthesis) return;
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "fr-FR"; u.rate = 0.92;
+        speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+    $("soundToggle").addEventListener("click", () => {
+      soundOn = !soundOn;
+      try { localStorage.setItem(STORE_SOUND, soundOn ? "on" : "off"); } catch (e) {}
+      if (!soundOn) stopSpeak();
+      paintSound();
+    });
+    paintSound();
+
+    /* ---------- small helpers ---------- */
+    function shuffle(a) {
+      const c = [...a];
+      for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+      return c;
+    }
+    const ri = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+    const pick = (a) => a[Math.floor(Math.random() * a.length)];
+    function sampleDistinct(lo, hi, n, exclude) {
+      const out = new Set(exclude || []);
+      let guard = 0;
+      while (out.size < n + (exclude ? exclude.length : 0) && guard++ < 500) out.add(ri(lo, hi));
+      return shuffle([...out].filter((v) => !(exclude || []).includes(v))).slice(0, n);
+    }
+    function el(tag, cls, text) {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+    const starsFor = (score, total) => !total ? 0 : score >= total ? 3 : score >= Math.ceil(total * 0.75) ? 2 : score >= total / 2 ? 1 : 0;
+    const starHTML = (n) => "★".repeat(n) + `<span class="off">${"★".repeat(3 - n)}</span>`;
+
+    const STORE_BEST = "maths.best.v1";
+    let best = (() => { try { return JSON.parse(localStorage.getItem(STORE_BEST) || "{}") || {}; } catch (e) { return {}; } })();
+    function saveBest(id, score, total) {
+      const prev = best[id];
+      if (!prev || score / total > prev.s / prev.t) {
+        best[id] = { s: score, t: total };
+        try { localStorage.setItem(STORE_BEST, JSON.stringify(best)); } catch (e) {}
+      }
+    }
+
+    /* ---------- reactions ---------- */
+    let reactionTimer;
+    function addCreature(layer, emoji, cls, left, top, delay) {
+      const e = document.createElement("span");
+      e.className = "creature " + cls;
+      e.textContent = emoji;
+      e.style.left = left; e.style.top = top; e.style.animationDelay = delay || "0s";
+      layer.appendChild(e);
+    }
+    function clearReaction() {
+      clearTimeout(reactionTimer);
+      const layer = $("reactionLayer"); if (layer) layer.replaceChildren();
+    }
+    function react(kind, magnitude) {
+      const layer = $("reactionLayer");
+      if (!layer) return;
+      clearReaction();
+      const label = document.createElement("strong");
+      if (kind === "good") {
+        label.className = "reaction-label good";
+        label.textContent = "Bravo ! 🌟";
+        const n = Math.max(1, Math.min(10, magnitude || 2));
+        for (let i = 0; i < n; i++) {
+          addCreature(layer, i % 2 ? "🌈" : "🦄", "good-pop", (5 + (i * 83) % 88) + "%", (6 + (i * 47) % 72) + "%", (i * 0.12) + "s");
+        }
+      } else {
+        label.className = "reaction-label bad";
+        label.textContent = magnitude > 1 ? "Oups… à revoir" : "Presque !";
+        const n = Math.max(1, Math.min(8, magnitude || 1));
+        for (let i = 0; i < n; i++) {
+          addCreature(layer, "🦨", "skunk-run", "-5%", (10 + (i * 61) % 74) + "%", (i * 0.16) + "s");
+        }
+        for (let i = 0; i < Math.min(3, n); i++) {
+          addCreature(layer, "💨", "puff", (18 + i * 28) + "%", (38 + (i * 17) % 50) + "%", (i * 0.2 + 0.1) + "s");
+        }
+      }
+      layer.appendChild(label);
+      reactionTimer = setTimeout(() => layer.replaceChildren(), 1900);
+    }
+
+    function makeConfettiInto(container) {
+      const colors = ["#36d1c4", "#7c4dff", "#ff5d8f", "#ffd84d", "#ff8a4c"];
+      const pieces = Array.from({ length: 30 }, (_, i) => {
+        const piece = document.createElement("i");
+        piece.style.setProperty("--x", `${(i * 37) % 100}%`);
+        piece.style.setProperty("--c", colors[i % colors.length]);
+        piece.style.setProperty("--d", `${2.8 + (i % 5) * .35}s`);
+        piece.style.setProperty("--delay", `${-(i % 7) * .4}s`);
+        return piece;
+      });
+      container.replaceChildren(...pieces);
+    }
+
+    /* =====================================================================
+       Les compléments / L'addition (existing ateliers, unchanged behaviour)
+       ===================================================================== */
     const compTargets = [5, 6, 7, 8, 9, 10, 15, 20];
     const addStarts = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
@@ -392,12 +707,6 @@
     let correctCount = 0;
     let locked = false;
     let advanceTimer;
-
-    function shuffle(a) {
-      const c = [...a];
-      for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
-      return c;
-    }
 
     function buildComplements(n) {
       const qs = [];
@@ -504,67 +813,12 @@
         list.replaceChildren();
         $("errorBlock").classList.add("hidden");
       }
-      makeConfetti();
+      makeConfettiInto($("confetti"));
       showOnly("resultsScreen");
       if (window.CharlieSurprise) CharlieSurprise.maybeReveal(errors.length, questions.length);
       if (errors.length === 0) react("good", 8); else react("bad", errors.length);
     }
 
-    function makeConfetti() {
-      const colors = ["#36d1c4", "#7c4dff", "#ff5d8f", "#ffd84d", "#ff8a4c"];
-      const pieces = Array.from({ length: 30 }, (_, i) => {
-        const piece = document.createElement("i");
-        piece.style.setProperty("--x", `${(i * 37) % 100}%`);
-        piece.style.setProperty("--c", colors[i % colors.length]);
-        piece.style.setProperty("--d", `${2.8 + (i % 5) * .35}s`);
-        piece.style.setProperty("--delay", `${-(i % 7) * .4}s`);
-        return piece;
-      });
-      $("confetti").replaceChildren(...pieces);
-    }
-
-    /* ---------- reactions ---------- */
-    let reactionTimer;
-    function addCreature(layer, emoji, cls, left, top, delay) {
-      const el = document.createElement("span");
-      el.className = "creature " + cls;
-      el.textContent = emoji;
-      el.style.left = left; el.style.top = top; el.style.animationDelay = delay || "0s";
-      layer.appendChild(el);
-    }
-    function clearReaction() {
-      clearTimeout(reactionTimer);
-      const layer = $("reactionLayer"); if (layer) layer.replaceChildren();
-    }
-    // kind "good": rainbows + unicorns (magnitude = how many); kind "bad": skunks (magnitude = number of errors)
-    function react(kind, magnitude) {
-      const layer = $("reactionLayer");
-      if (!layer) return;
-      clearReaction();
-      const label = document.createElement("strong");
-      if (kind === "good") {
-        label.className = "reaction-label good";
-        label.textContent = "Bravo ! 🌟";
-        const n = Math.max(1, Math.min(10, magnitude || 2));
-        for (let i = 0; i < n; i++) {
-          addCreature(layer, i % 2 ? "🌈" : "🦄", "good-pop", (5 + (i * 83) % 88) + "%", (6 + (i * 47) % 72) + "%", (i * 0.12) + "s");
-        }
-      } else {
-        label.className = "reaction-label bad";
-        label.textContent = magnitude > 1 ? "Oups… à revoir" : "Presque !";
-        const n = Math.max(1, Math.min(8, magnitude || 1));
-        for (let i = 0; i < n; i++) {
-          addCreature(layer, "🦨", "skunk-run", "-5%", (10 + (i * 61) % 74) + "%", (i * 0.16) + "s");
-        }
-        for (let i = 0; i < Math.min(3, n); i++) {
-          addCreature(layer, "💨", "puff", (18 + i * 28) + "%", (38 + (i * 17) % 50) + "%", (i * 0.2 + 0.1) + "s");
-        }
-      }
-      layer.appendChild(label);
-      reactionTimer = setTimeout(() => layer.replaceChildren(), 1900);
-    }
-
-    /* build the number choosers */
     function makeChoices(container, values, sec) {
       $(container).replaceChildren(...values.map((v) => {
         const b = document.createElement("button");
@@ -576,7 +830,6 @@
       }));
     }
 
-    /* build the number pad */
     function makePad() {
       const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "✓"];
       $("pad").replaceChildren(...keys.map((k) => {
@@ -590,19 +843,1456 @@
       }));
     }
 
-    /* wire up */
+    /* =====================================================================
+       Generic engine for the new ateliers.
+       A question is { ask, say?, stage(el, api) }.
+       The stage calls api.done(result, feedback) exactly once, where
+       result is true / false, or { score, total } for multi-step boards,
+       and feedback is { given, correct, method, delay }.
+       api.mistake({full, given, method}) records a correction-sheet row.
+       ===================================================================== */
+    let curAtelier = null;
+    let curActivity = null;
+    let round = [];
+    let rqi = 0;
+    let rScore = 0;
+    let rTotal = 0;
+    let rMistakes = [];
+    let rDots = [];
+
+    function openAtelier(atelier) {
+      curAtelier = atelier;
+      renderLesson();
+      showOnly("lessonScreen");
+    }
+
+    function renderLesson() {
+      const a = curAtelier;
+      const wrap = el("div", "lesson-text");
+      const h = el("h2", null, a.lesson.title);
+      wrap.appendChild(h);
+      a.lesson.lines.forEach((line) => {
+        const p = el("p", "lline" + (line.cls ? " " + line.cls : ""));
+        p.innerHTML = line.html;
+        p.addEventListener("click", () => {
+          wrap.querySelectorAll(".lline.reading").forEach((x) => x.classList.remove("reading"));
+          p.classList.add("reading");
+          speak(p.textContent);
+        });
+        wrap.appendChild(p);
+      });
+      $("lessonScroll").replaceChildren(wrap);
+      $("lessonScroll").scrollTop = 0;
+      const list = $("activityList");
+      list.replaceChildren(...a.activities.map((act) => {
+        const b = el("button", "abtn");
+        b.type = "button";
+        const left = el("span", null, `${act.icon} ${act.name}`);
+        const stars = el("span", "lstars");
+        const prev = best[a.id + ":" + act.id];
+        stars.innerHTML = starHTML(prev ? starsFor(prev.s, prev.t) : 0);
+        stars.setAttribute("aria-label", prev ? `meilleur score ${prev.s} sur ${prev.t}` : "pas encore joué");
+        b.append(left, stars);
+        b.addEventListener("click", () => startActivity(act));
+        return b;
+      }));
+    }
+
+    function startActivity(act) {
+      curActivity = act;
+      round = act.gen();
+      rqi = 0; rScore = 0; rTotal = 0; rMistakes = [];
+      rDots = round.map(() => "");
+      showRoundQuestion();
+    }
+
+    function paintDots() {
+      $("qCount").textContent = `Question ${Math.min(rqi + 1, round.length)} / ${round.length}`;
+      $("dots").replaceChildren(...rDots.map((d, i) => {
+        const dot = el("i", i === rqi && !d ? "now" : d);
+        return dot;
+      }));
+    }
+
+    function showRoundQuestion() {
+      clearTimeout(advanceTimer);
+      clearReaction();
+      stopSpeak();
+      const q = round[rqi];
+      $("qAsk").textContent = q.ask;
+      $("qFoot").replaceChildren();
+      const stage = $("qStage");
+      stage.replaceChildren();
+      stage.scrollTop = 0;
+      paintDots();
+      showOnly("gameScreen");
+      let finished = false;
+      const api = {
+        mistake: (m) => rMistakes.push(m),
+        done: (result, feedback) => {
+          if (finished) return;
+          finished = true;
+          finishQuestion(result, feedback || {});
+        }
+      };
+      q.stage(stage, api);
+    }
+
+    function finishQuestion(result, fb) {
+      const partial = result && typeof result === "object";
+      const score = partial ? result.score : result ? 1 : 0;
+      const total = partial ? result.total : 1;
+      rScore += score; rTotal += total;
+      const allOk = score >= total;
+      rDots[rqi] = allOk ? "ok" : "bad";
+      paintDots();
+      const last = rqi + 1 >= round.length;
+      if (allOk) {
+        react("good", 2);
+        advanceTimer = setTimeout(nextRoundQuestion, fb.delay || 1100);
+        return;
+      }
+      react("bad", 1);
+      if (fb.correct != null) {
+        rMistakes.push({ full: fb.correct, given: fb.given, method: fb.method });
+      }
+      const box = el("div", "quiz-feedback");
+      const p = el("p", "fb bad");
+      if (fb.correct != null) {
+        p.append(document.createTextNode("La bonne réponse était "),
+          Object.assign(el("span", "ans"), { textContent: String(fb.correct) }), document.createTextNode("."));
+      } else if (fb.headline) {
+        p.append(document.createTextNode(fb.headline));
+      }
+      if (fb.method) p.appendChild(Object.assign(el("span", "method"), { textContent: fb.method }));
+      const btn = el("button", "primary", last ? "Voir mon score →" : "Question suivante →");
+      btn.type = "button";
+      btn.addEventListener("click", nextRoundQuestion);
+      box.append(p, btn);
+      $("qFoot").replaceChildren(box);
+    }
+
+    function nextRoundQuestion() {
+      clearTimeout(advanceTimer);
+      rqi += 1;
+      if (rqi >= round.length) showEnd(); else showRoundQuestion();
+    }
+
+    function showEnd() {
+      saveBest(curAtelier.id + ":" + curActivity.id, rScore, rTotal);
+      $("endTitle").textContent = `${curAtelier.icon} ${curActivity.name}`;
+      $("endScore").textContent = `${rScore} / ${rTotal}`;
+      $("endStars").innerHTML = starHTML(starsFor(rScore, rTotal));
+      const mistakes = rTotal - rScore;
+      $("endCopy").textContent = mistakes === 0
+        ? "Sans faute ! Bravo, championne ! 🎉"
+        : `${mistakes} erreur${mistakes > 1 ? "s" : ""} à revoir. Tu peux rejouer quand tu veux.`;
+      const list = $("endErrorList");
+      if (rMistakes.length) {
+        $("endErrorHead").textContent = `Erreur${rMistakes.length > 1 ? "s" : ""} à revoir :`;
+        list.replaceChildren(...rMistakes.map((m) => {
+          const row = el("div", "err-row");
+          row.appendChild(Object.assign(el("span", "err-eq"), { textContent: m.full }));
+          if (m.given != null && m.given !== "") {
+            row.appendChild(Object.assign(el("span", "err-given"), { textContent: `ta réponse : ${m.given}` }));
+          }
+          if (m.method) row.appendChild(Object.assign(el("span", "err-method"), { textContent: m.method }));
+          return row;
+        }));
+        $("endErrorBlock").classList.remove("hidden");
+      } else {
+        list.replaceChildren();
+        $("endErrorBlock").classList.add("hidden");
+      }
+      makeConfettiInto($("endConfetti"));
+      showOnly("endScreen");
+      if (window.CharlieSurprise) CharlieSurprise.maybeReveal(mistakes, rTotal);
+      if (mistakes === 0) react("good", 8); else react("bad", mistakes);
+    }
+
+    /* ---------- shared question stages ---------- */
+
+    // Multiple choice. choices: [{html} or string]; correctIdx into choices.
+    function choiceStage(choices, correctIdx, fb, opts) {
+      opts = opts || {};
+      const fn = (stage, api) => {
+        if (opts.top) stage.appendChild(opts.top());
+        const grid = el("div", "choices" + (opts.cols === 3 ? " three" : opts.cols === 1 ? " one-col" : ""));
+        const btns = choices.map((c, i) => {
+          const b = el("button", "choice-btn" + (opts.sign ? " sign-btn" : ""));
+          b.type = "button";
+          if (typeof c === "string") b.textContent = c; else b.innerHTML = c.html;
+          b.addEventListener("click", () => {
+            btns.forEach((x) => { x.disabled = true; });
+            const ok = i === correctIdx;
+            b.classList.add(ok ? "picked-ok" : "picked-bad");
+            if (!ok) btns[correctIdx].classList.add("reveal");
+            api.done(ok, Object.assign({}, fb, { given: typeof choices[i] === "string" ? choices[i] : choices[i].label }));
+          });
+          return b;
+        });
+        grid.replaceChildren(...btns);
+        stage.appendChild(grid);
+      };
+      fn._kind = "choice"; fn._correctIdx = correctIdx;
+      return fn;
+    }
+
+    // Numeric keypad entry. correct: number.
+    function keypadStage(correct, fb, opts) {
+      opts = opts || {};
+      const fn = (stage, api) => {
+        if (opts.top) stage.appendChild(opts.top());
+        const box = el("div", "eq-box empty", "?");
+        box.style.fontSize = "clamp(1.8rem, 7vmin, 2.8rem)";
+        stage.appendChild(box);
+        let value = "";
+        let lockedPad = false;
+        const paint = () => {
+          box.textContent = value === "" ? "?" : value;
+          box.classList.toggle("empty", value === "");
+        };
+        const pad = el("div", "pad");
+        const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "✓"];
+        pad.replaceChildren(...keys.map((k) => {
+          const b = el("button", "pad-btn" + (k === "⌫" ? " del" : k === "✓" ? " go" : ""), k);
+          b.type = "button";
+          b.addEventListener("click", () => {
+            if (lockedPad) return;
+            if (k === "⌫") value = value.slice(0, -1);
+            else if (k === "✓") {
+              if (value === "") return;
+              lockedPad = true;
+              const given = parseInt(value, 10);
+              const ok = given === correct;
+              box.classList.remove("empty");
+              box.classList.add(ok ? "ok" : "bad");
+              api.done(ok, Object.assign({}, fb, { given }));
+              return;
+            } else if (value.length < (opts.maxLen || 3)) value += k;
+            paint();
+          });
+          return b;
+        }));
+        stage.appendChild(pad);
+      };
+      fn._kind = "keypad"; fn._correct = correct;
+      return fn;
+    }
+
+    // Base-ten blocks picture. Returns a .blocks element.
+    function blocksEl(c, d, u) {
+      const wrap = el("div", "blocks");
+      const group = (n, cls) => {
+        if (!n) return null;
+        const g = el("div", "block-group");
+        for (let i = 0; i < n; i++) g.appendChild(el("div", cls));
+        return g;
+      };
+      [group(c, "centaine"), group(d, "dizaine"), group(u, "unite")].forEach((g) => { if (g) wrap.appendChild(g); });
+      if (!c && !d && !u) wrap.appendChild(el("div", "build-count", "rien pour le moment…"));
+      return wrap;
+    }
+
+    function exprEl(text, cls) { return el("div", cls || "big-expr", text); }
+
+    /* ---------- French number words to 999 (NC12 rules) ---------- */
+    const NW_SMALL = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf",
+      "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf"];
+    const NW_TENS = { 20: "vingt", 30: "trente", 40: "quarante", 50: "cinquante", 60: "soixante" };
+    function wordsUnder100(n) {
+      if (n < 20) return NW_SMALL[n];
+      if (n < 70) {
+        const t = Math.floor(n / 10) * 10, r = n % 10;
+        if (r === 0) return NW_TENS[t];
+        if (r === 1) return NW_TENS[t] + "-et-un";
+        return NW_TENS[t] + "-" + NW_SMALL[r];
+      }
+      if (n < 80) { // soixante-dix … soixante-dix-neuf; 71 = soixante-et-onze
+        const r = n - 60;
+        if (r === 11) return "soixante-et-onze";
+        return "soixante-" + NW_SMALL[r];
+      }
+      if (n === 80) return "quatre-vingts";
+      if (n < 90) return "quatre-vingt-" + NW_SMALL[n - 80];
+      return "quatre-vingt-" + NW_SMALL[n - 80]; // 90..99 = quatre-vingt-dix …
+    }
+    function numberWords(n) {
+      if (n === 0) return "zéro";
+      const c = Math.floor(n / 100), rest = n % 100;
+      let head = "";
+      if (c === 1) head = "cent";
+      else if (c > 1) head = NW_SMALL[c] + "-cent" + (rest === 0 ? "s" : "");
+      if (!rest) return head;
+      return head ? head + "-" + wordsUnder100(rest) : wordsUnder100(rest);
+    }
+
+    /* =====================================================================
+       🔢 Les nombres — NC1–NC4, NC7–NC9, NC11, NC12
+       ===================================================================== */
+
+    // Build-a-number board: tap +centaine/+dizaine/+unité, then Valider.
+    function buildStage(target, useC, fb) {
+      const fn = (stage, api) => {
+        let c = 0, d = 0, u = 0, lockedBuild = false;
+        const picture = el("div");
+        const count = el("div", "build-count");
+        const paint = () => {
+          picture.replaceChildren(blocksEl(c, d, u));
+          const parts = [];
+          if (useC) parts.push(`${c} centaine${c > 1 ? "s" : ""}`);
+          parts.push(`${d} dizaine${d > 1 ? "s" : ""}`, `${u} unité${u > 1 ? "s" : ""}`);
+          count.textContent = parts.join(" · ");
+        };
+        const btns = el("div", "build-btns");
+        const mk = (label, fn) => {
+          const b = el("button", "build-btn", label);
+          b.type = "button";
+          b.addEventListener("click", () => { if (!lockedBuild) { fn(); paint(); } });
+          return b;
+        };
+        if (useC) btns.appendChild(mk("+ 1 centaine", () => { if (c < 9) c++; }));
+        btns.append(
+          mk("+ 1 dizaine", () => { if (d < 9) d++; }),
+          mk("+ 1 unité", () => { if (u < 9) u++; }),
+          mk("⌫ Effacer", () => { c = 0; d = 0; u = 0; })
+        );
+        const validate = el("button", "primary", "Valider ✓");
+        validate.type = "button";
+        validate.addEventListener("click", () => {
+          if (lockedBuild) return;
+          lockedBuild = true;
+          const value = c * 100 + d * 10 + u;
+          const ok = value === target;
+          api.done(ok, Object.assign({}, fb, { given: value }));
+        });
+        paint();
+        stage.append(picture, count, btns, validate);
+      };
+      fn._kind = "build"; fn._target = target; fn._useC = useC;
+      return fn;
+    }
+
+    function genDizainesUnites() {
+      const qs = [];
+      // read the blocks
+      for (let i = 0; i < 4; i++) {
+        const d = ri(1, 9), u = ri(0, 9), n = d * 10 + u;
+        const choices = shuffle([n, ...sampleDistinct(10, 99, 3, [n])]);
+        qs.push({
+          ask: "Quel nombre est dessiné ?",
+          stage: choiceStage(choices.map(String), choices.indexOf(n),
+            { correct: `${d} dizaines et ${u} unités = ${n}`,
+              method: "Le chiffre de gauche dit les dizaines, celui de droite les unités." },
+            { top: () => blocksEl(0, d, u) })
+        });
+      }
+      // build the number
+      for (let i = 0; i < 4; i++) {
+        const d = ri(1, 9), u = ri(0, 9), n = d * 10 + u;
+        qs.push({
+          ask: `Construis le nombre ${n} avec les dizaines et les unités.`,
+          stage: buildStage(n, false,
+            { correct: `${n} = ${d} dizaines et ${u} unités`,
+              method: `Dans ${n}, le ${d} dit les dizaines et le ${u} dit les unités.` })
+        });
+      }
+      return shuffle(qs);
+    }
+
+    function genEcritures() {
+      const qs = [];
+      const forms2 = (n) => {
+        const d = Math.floor(n / 10), u = n % 10;
+        const out = [`${d}d ${u}u`, `${d * 10} + ${u}`];
+        if (d > 1) out.push(`${d - 1}d ${u + 10}u`, `${(d - 1) * 10} + ${u + 10}`);
+        return out;
+      };
+      // form -> number (2 digits, NC3)
+      for (let i = 0; i < 3; i++) {
+        const n = ri(21, 99);
+        const form = pick(forms2(n));
+        const choices = shuffle([n, ...sampleDistinct(11, 99, 3, [n])]);
+        qs.push({
+          ask: `Quel nombre est égal à ${form} ?`,
+          stage: choiceStage(choices.map(String), choices.indexOf(n),
+            { correct: `${form} = ${n}`, method: "1 dizaine vaut 10 unités." },
+            { top: () => exprEl(form) })
+        });
+      }
+      // number -> correct form, wrong forms as distractors
+      for (let i = 0; i < 3; i++) {
+        const n = ri(21, 99);
+        const good = pick(forms2(n));
+        const wrong = new Set();
+        let guard = 0;
+        while (wrong.size < 3 && guard++ < 100) {
+          const m = ri(21, 99);
+          if (m !== n) wrong.add(pick(forms2(m)));
+        }
+        const choices = shuffle([good, ...wrong]);
+        qs.push({
+          ask: `Quelle écriture est égale à ${n} ?`,
+          stage: choiceStage(choices, choices.indexOf(good),
+            { correct: `${n} = ${good}`, method: `${n}, c'est ${Math.floor(n / 10)} dizaines et ${n % 10} unités.` },
+            { top: () => exprEl(String(n)), cols: 1 })
+        });
+      }
+      // 3 digits (NC8): 246 = 24d 6u = 2c 4d 6u = 246u
+      for (let i = 0; i < 2; i++) {
+        const c = ri(1, 9), d = ri(0, 9), u = ri(0, 9), n = c * 100 + d * 10 + u;
+        const forms = [`${c}c ${d}d ${u}u`, `${c * 10 + d}d ${u}u`, `${n}u`];
+        const form = pick(forms);
+        const choices = shuffle([n, ...sampleDistinct(100, 999, 3, [n])]);
+        qs.push({
+          ask: `Quel nombre est égal à ${form} ?`,
+          stage: choiceStage(choices.map(String), choices.indexOf(n),
+            { correct: `${form} = ${n}`, method: "1 centaine = 10 dizaines = 100 unités." },
+            { top: () => exprEl(form) })
+        });
+      }
+      return shuffle(qs);
+    }
+
+    function tableauEl(onTap, highlight) {
+      const grid = el("div", "tableau");
+      const cells = [];
+      for (let n = 0; n <= 99; n++) {
+        const b = el("button", "tab-cell" + (n % 10 === 0 ? " diz" : "") + (n === highlight ? " hl" : ""), String(n));
+        b.type = "button";
+        b.dataset.n = n;
+        if (onTap) b.addEventListener("click", () => onTap(n, b, cells));
+        else b.disabled = true;
+        cells.push(b);
+        grid.appendChild(b);
+      }
+      return grid;
+    }
+
+    function genTableau() {
+      const qs = [];
+      // find the number in the grid
+      for (let i = 0; i < 3; i++) {
+        const n = ri(11, 99);
+        const findStage = (stage, api) => {
+            let doneTap = false;
+            stage.appendChild(tableauEl((tapped, cell, cells) => {
+              if (doneTap) return;
+              doneTap = true;
+              cells.forEach((c) => { c.disabled = true; });
+              const ok = tapped === n;
+              cell.classList.add(ok ? "picked-ok" : "picked-bad");
+              if (!ok) cells[n].classList.add("hl");
+              api.done(ok, { given: tapped, correct: n,
+                method: `${n} est dans la ligne des ${Math.floor(n / 10) * 10}, colonne du ${n % 10}.` });
+            }));
+          };
+        findStage._kind = "tableau"; findStage._n = n;
+        qs.push({ ask: `Touche le nombre ${n} dans le tableau.`, stage: findStage });
+      }
+      // neighbours and ±10 from a highlighted cell
+      const kinds = [
+        { ask: (n) => `Quel nombre vient juste après ${n} ?`, ans: (n) => n + 1, lo: 10, hi: 98,
+          method: (n) => `Après ${n}, on compte ${n + 1}.` },
+        { ask: (n) => `Quel nombre vient juste avant ${n} ?`, ans: (n) => n - 1, lo: 11, hi: 99,
+          method: (n) => `Avant ${n}, on compte ${n - 1}.` },
+        { ask: (n) => `Dans le tableau, quel nombre est juste en dessous de ${n} ?`, ans: (n) => n + 10, lo: 10, hi: 89,
+          method: (n) => `En dessous, c'est 10 de plus : ${n} + 10 = ${n + 10}.` },
+        { ask: (n) => `Dans le tableau, quel nombre est juste au-dessus de ${n} ?`, ans: (n) => n - 10, lo: 20, hi: 99,
+          method: (n) => `Au-dessus, c'est 10 de moins : ${n} − 10 = ${n - 10}.` },
+        { ask: (n) => `Combien font ${n} + 10 ?`, ans: (n) => n + 10, lo: 11, hi: 89,
+          method: (n) => `Ajouter 10, c'est ajouter 1 dizaine : ${n} + 10 = ${n + 10}.` }
+      ];
+      shuffle(kinds).slice(0, 5).forEach((k) => {
+        const n = ri(k.lo, k.hi), a = k.ans(n);
+        const choices = shuffle([a, ...sampleDistinct(0, 99, 3, [a])]);
+        qs.push({
+          ask: k.ask(n),
+          stage: choiceStage(choices.map(String), choices.indexOf(a),
+            { correct: a, method: k.method(n) },
+            { top: () => tableauEl(null, n) })
+        });
+      });
+      return shuffle(qs);
+    }
+
+    function genCentaines() {
+      const qs = [];
+      // read c/d/u blocks
+      for (let i = 0; i < 3; i++) {
+        const c = ri(1, 9), d = ri(0, 9), u = ri(0, 9), n = c * 100 + d * 10 + u;
+        const choices = shuffle([n, ...sampleDistinct(100, 999, 3, [n])]);
+        qs.push({
+          ask: "Quel nombre est dessiné ?",
+          stage: choiceStage(choices.map(String), choices.indexOf(n),
+            { correct: `${c} centaine${c > 1 ? "s" : ""}, ${d} dizaine${d > 1 ? "s" : ""} et ${u} unité${u > 1 ? "s" : ""} = ${n}`,
+              method: "On compte les centaines, puis les dizaines, puis les unités." },
+            { top: () => blocksEl(c, d, u) })
+        });
+      }
+      // build to 999
+      for (let i = 0; i < 3; i++) {
+        const c = ri(1, 9), d = ri(0, 9), u = ri(0, 9), n = c * 100 + d * 10 + u;
+        qs.push({
+          ask: `Construis le nombre ${n}.`,
+          stage: buildStage(n, true,
+            { correct: `${n} = ${c}c ${d}d ${u}u`,
+              method: `Le chiffre des centaines est ${c}, celui des dizaines ${d}, celui des unités ${u}.` })
+        });
+      }
+      // equivalences NC7/NC9
+      const equiv = [
+        () => { const d = ri(11, 19), u = ri(0, 9), n = d * 10 + u;
+          return { ask: `${d} dizaines et ${u} unités, ça fait quel nombre ?`, a: n,
+            correct: `${d} dizaines et ${u} unités = ${n}`,
+            method: `10 dizaines font 1 centaine : ${d} dizaines = 1 centaine et ${d - 10} dizaines.` }; },
+        () => ({ ask: "1 centaine, c'est combien de dizaines ?", a: 10,
+          correct: "1 centaine = 10 dizaines", method: "Une centaine, c'est dix dizaines." }),
+        () => ({ ask: "1 centaine, c'est combien d'unités ?", a: 100,
+          correct: "1 centaine = 100 unités", method: "Une centaine, c'est aussi cent unités." }),
+        () => { const c = ri(2, 9);
+          return { ask: `${c} centaines, c'est combien de dizaines ?`, a: c * 10,
+            correct: `${c} centaines = ${c * 10} dizaines`, method: "Chaque centaine vaut 10 dizaines." }; }
+      ];
+      shuffle(equiv).slice(0, 2).forEach((make) => {
+        const q = make();
+        const choices = shuffle([q.a, ...sampleDistinct(Math.max(0, q.a - 90), q.a + 90, 3, [q.a])]);
+        qs.push({
+          ask: q.ask,
+          stage: choiceStage(choices.map(String), choices.indexOf(q.a),
+            { correct: q.correct, method: q.method },
+            { top: () => blocksEl(1, 0, 0) })
+        });
+      });
+      return shuffle(qs);
+    }
+
+    function genDecomposer() {
+      const qs = [];
+      for (let i = 0; i < 3; i++) {
+        const c = ri(1, 9), d = ri(1, 9), u = ri(1, 9), n = c * 100 + d * 10 + u;
+        const missing = pick(["c", "d", "u"]);
+        const shown = { c: c * 100, d: d * 10, u } ;
+        const answer = shown[missing];
+        const expr = ["c", "d", "u"].map((k) => k === missing ? "?" : shown[k]).join(" + ");
+        const choices = shuffle([answer, ...sampleDistinct(1, 900, 3, [answer])]);
+        qs.push({
+          ask: `Complète : ${n} = ${expr}`,
+          stage: choiceStage(choices.map(String), choices.indexOf(answer),
+            { correct: `${n} = ${c * 100} + ${d * 10} + ${u}`,
+              method: `On décompose : ${c} centaines, ${d} dizaines et ${u} unités.` },
+            { top: () => exprEl(`${n} = ${expr}`, "mid-expr") })
+        });
+      }
+      for (let i = 0; i < 3; i++) {
+        const c = ri(1, 9), d = ri(0, 9), u = ri(0, 9), n = c * 100 + d * 10 + u;
+        const expr = `(${c} × 100) + (${d} × 10) + (${u} × 1)`;
+        const choices = shuffle([n, ...sampleDistinct(100, 999, 3, [n])]);
+        qs.push({
+          ask: `Quel nombre est égal à ${expr} ?`,
+          stage: choiceStage(choices.map(String), choices.indexOf(n),
+            { correct: `${expr} = ${n}`, method: `${c} centaines, ${d} dizaines et ${u} unités font ${n}.` },
+            { top: () => exprEl(expr, "mid-expr") })
+        });
+      }
+      for (let i = 0; i < 2; i++) {
+        const c = ri(1, 9), d = ri(0, 9), u = ri(0, 9), n = c * 100 + d * 10 + u;
+        const expr = `${c * 100} + ${d * 10} + ${u}`;
+        qs.push({
+          ask: `Combien font ${expr} ? Écris le nombre.`,
+          stage: keypadStage(n,
+            { correct: `${expr} = ${n}`, method: "On met les centaines, les dizaines et les unités à leur place." },
+            { top: () => exprEl(expr + " = ?", "mid-expr") })
+        });
+      }
+      return shuffle(qs);
+    }
+
+    function genLettres() {
+      const qs = [];
+      const interesting = [71, 77, 80, 81, 90, 91, 97, 100, 103, 150, 184, 200, 280, 358, 706, 999];
+      const numbers = shuffle([...shuffle(interesting).slice(0, 4),
+        ...sampleDistinct(21, 999, 4, [])]).slice(0, 8);
+      numbers.forEach((n, idx) => {
+        const words = numberWords(n);
+        if (idx % 2 === 0) {
+          // number -> words, distractors from nearby numbers
+          const wrong = new Set();
+          [n + 10, n - 10, n + 100, n - 100, n + 1, n - 1].forEach((m) => {
+            if (m >= 0 && m <= 999 && m !== n) wrong.add(numberWords(m));
+          });
+          const choices = shuffle([words, ...shuffle([...wrong]).slice(0, 3)]);
+          qs.push({
+            ask: `Comment s'écrit ${n} en lettres ?`,
+            stage: choiceStage(choices, choices.indexOf(words),
+              { correct: `${n} s'écrit ${words}`,
+                method: "On relie tous les mots par un trait d'union. Cent et vingt prennent un s seulement quand ils sont multipliés et à la fin." },
+              { top: () => exprEl(String(n)), cols: 1 })
+          });
+        } else {
+          const wrongNums = sampleDistinct(21, 999, 3, [n]);
+          const choices = shuffle([n, ...wrongNums]);
+          qs.push({
+            ask: `Quel nombre s'écrit « ${words} » ?`,
+            stage: choiceStage(choices.map(String), choices.indexOf(n),
+              { correct: `${words} = ${n}`, method: "Écoute les centaines, puis les dizaines et les unités." },
+              { top: () => exprEl(words, "mid-expr") })
+          });
+        }
+      });
+      return shuffle(qs);
+    }
+
+    /* =====================================================================
+       ⚖️ Comparer et ranger — NC5 + NC14
+       ===================================================================== */
+    function compareMethod(a, b) {
+      if (a === b) return `${a} et ${b} sont égaux.`;
+      const big = Math.max(a, b), small = Math.min(a, b);
+      if (String(big).length !== String(small).length) {
+        return `${big} a plus de chiffres que ${small}, donc ${big} est plus grand.`;
+      }
+      if (big >= 100) {
+        const ca = Math.floor(a / 100), cb = Math.floor(b / 100);
+        if (ca !== cb) return `On compare d'abord les centaines : ${Math.max(ca, cb)} centaines, c'est plus que ${Math.min(ca, cb)}.`;
+        const da = Math.floor(a / 10) % 10, db = Math.floor(b / 10) % 10;
+        if (da !== db) return `Les centaines sont les mêmes, on compare les dizaines : ${Math.max(da, db)} > ${Math.min(da, db)}.`;
+        return `Centaines et dizaines sont les mêmes, on compare les unités.`;
+      }
+      const da = Math.floor(a / 10), db = Math.floor(b / 10);
+      if (da !== db) return `On compare les chiffres des dizaines : ${Math.max(da, db)} est plus grand que ${Math.min(da, db)}.`;
+      return `Le chiffre des dizaines est le même, on compare les unités : ${Math.max(a % 10, b % 10)} > ${Math.min(a % 10, b % 10)}.`;
+    }
+
+    function genComparer() {
+      const qs = [];
+      for (let i = 0; i < 8; i++) {
+        let a, b;
+        const kind = i % 4;
+        if (kind === 0) { a = ri(11, 99); b = a; }                        // equal
+        else if (kind === 1) { const d = ri(1, 9); a = d * 10 + ri(0, 9); b = d * 10 + ri(0, 9); if (a === b) b = d * 10 + (b % 10 + 1) % 10; }
+        else if (kind === 2) { a = ri(11, 99); b = ri(11, 99); if (a === b) b += 7; }
+        else { a = ri(101, 999); b = ri(11, 999); if (a === b) b += 40; }
+        const sign = a > b ? ">" : a < b ? "<" : "=";
+        const signs = ["<", "=", ">"];
+        qs.push({
+          ask: `Compare : ${a} … ${b}. Touche le bon signe.`,
+          stage: choiceStage(signs, signs.indexOf(sign),
+            { correct: `${a} ${sign} ${b}`, method: compareMethod(a, b) },
+            { top: () => exprEl(`${a}  ?  ${b}`), cols: 3, sign: true })
+        });
+      }
+      return shuffle(qs);
+    }
+
+    function genRanger() {
+      const qs = [];
+      for (let i = 0; i < 6; i++) {
+        const croissant = i % 2 === 0;
+        const nums = i < 3 ? sampleDistinct(11, 99, 4) : sampleDistinct(11, 999, 4);
+        const sorted = [...nums].sort((x, y) => croissant ? x - y : y - x);
+        const sign = croissant ? "<" : ">";
+        const rangerAsk = croissant
+          ? "Range ces nombres dans l'ordre croissant : du plus petit au plus grand."
+          : "Range ces nombres dans l'ordre décroissant : du plus grand au plus petit.";
+        const rangerFn = (stage, api) => {
+            const chosenOrder = [];
+            let lockedR = false;
+            const slots = el("div", "ranger-slots");
+            const pool = el("div", "ranger-pool");
+            const chips = new Map();
+            const paintSlots = () => {
+              const parts = [];
+              for (let s = 0; s < 4; s++) {
+                if (s > 0) parts.push(el("span", "ranger-sign", sign));
+                const slot = el("button", "ranger-slot" + (chosenOrder[s] != null ? " filled" : ""),
+                  chosenOrder[s] != null ? String(chosenOrder[s]) : "?");
+                slot.type = "button";
+                if (chosenOrder[s] != null) {
+                  slot.addEventListener("click", () => {
+                    if (lockedR) return;
+                    const [removed] = chosenOrder.splice(s, 1);
+                    chips.get(removed).classList.remove("used");
+                    chips.get(removed).disabled = false;
+                    paintSlots();
+                  });
+                }
+                parts.push(slot);
+              }
+              slots.replaceChildren(...parts);
+              validate.disabled = chosenOrder.length !== 4;
+              validate.style.opacity = chosenOrder.length === 4 ? "1" : ".45";
+            };
+            shuffle(nums).forEach((n) => {
+              const chip = el("button", "ranger-chip", String(n));
+              chip.type = "button";
+              chip.addEventListener("click", () => {
+                if (lockedR || chosenOrder.length >= 4) return;
+                chosenOrder.push(n);
+                chip.classList.add("used");
+                chip.disabled = true;
+                paintSlots();
+              });
+              chips.set(n, chip);
+              pool.appendChild(chip);
+            });
+            const validate = el("button", "primary", "Valider ✓");
+            validate.type = "button";
+            validate.addEventListener("click", () => {
+              if (lockedR || chosenOrder.length !== 4) return;
+              lockedR = true;
+              const ok = chosenOrder.every((n, idx) => n === sorted[idx]);
+              api.done(ok, {
+                given: chosenOrder.join(` ${sign} `),
+                correct: sorted.join(` ${sign} `),
+                method: croissant
+                  ? "Ordre croissant : on commence par le plus petit."
+                  : "Ordre décroissant : on commence par le plus grand."
+              });
+            });
+            paintSlots();
+            stage.append(slots, pool, validate);
+        };
+        rangerFn._kind = "ranger"; rangerFn._sorted = sorted;
+        qs.push({ ask: rangerAsk, stage: rangerFn });
+      }
+      return qs;
+    }
+
+    /* =====================================================================
+       📏 La demi-droite graduée — NC6
+       ===================================================================== */
+    function numberLineSVG(start, step, arrowIdx, labels, onTapGrad) {
+      const W = 560, H = 120, x0 = 46, x1 = 514, y = 78;
+      const x = (i) => x0 + (x1 - x0) * i / 10;
+      let inner = `<line x1="${x0 - 14}" y1="${y}" x2="${x1 + 26}" y2="${y}" stroke="#16324f" stroke-width="3.5" stroke-linecap="round"/>`;
+      inner += `<path d="M ${x1 + 26} ${y} l -13 -7 v 14 z" fill="#16324f"/>`;
+      for (let i = 0; i <= 10; i++) {
+        const big = labels.includes(i);
+        inner += `<line x1="${x(i)}" y1="${y - (big ? 17 : 10)}" x2="${x(i)}" y2="${y + (big ? 17 : 10)}" stroke="#16324f" stroke-width="${big ? 3.5 : 2.5}"/>`;
+        if (big) inner += `<text x="${x(i)}" y="${y + 44}" text-anchor="middle" font-size="25" font-weight="800" fill="#16324f">${start + i * step}</text>`;
+      }
+      if (arrowIdx != null) {
+        inner += `<path d="M ${x(arrowIdx)} 14 l -11 0 l 11 20 l 11 -20 z" fill="#f59e0b"/>`;
+        inner += `<text x="${x(arrowIdx)}" y="12" text-anchor="middle" font-size="24" font-weight="900" fill="#f59e0b">?</text>`;
+      }
+      const wrap = el("div", "svg-stage");
+      wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="demi-droite graduée">${inner}</svg>`;
+      if (onTapGrad) {
+        const svg = wrap.querySelector("svg");
+        const NS = "http://www.w3.org/2000/svg";
+        for (let i = 0; i <= 10; i++) {
+          const g = document.createElementNS(NS, "g");
+          g.setAttribute("class", "tap-grad");
+          g.dataset.idx = i;
+          const c = document.createElementNS(NS, "circle");
+          c.setAttribute("cx", x(i)); c.setAttribute("cy", y); c.setAttribute("r", 23);
+          g.appendChild(c);
+          g.addEventListener("click", () => onTapGrad(i, g));
+          svg.appendChild(g);
+        }
+      }
+      return wrap;
+    }
+
+    function genDemiDroite() {
+      const qs = [];
+      const configs = [
+        { step: 1, start: () => ri(21, 89) },
+        { step: 1, start: () => ri(41, 89) },
+        { step: 5, start: () => ri(0, 10) * 5 },
+        { step: 5, start: () => ri(0, 10) * 5 },
+        { step: 10, start: () => 0 },
+        { step: 10, start: () => ri(0, 5) * 10 },
+        { step: 2, start: () => ri(0, 30) * 2 },
+        { step: 5, start: () => ri(0, 10) * 5 }
+      ];
+      configs.forEach((cfg, idx) => {
+        const start = cfg.start(), step = cfg.step;
+        const arrowIdx = ri(1, 9);
+        const answer = start + arrowIdx * step;
+        const labels = [...new Set([0, 10, arrowIdx > 5 ? 0 : 10])];
+        if (idx % 3 === 2) {
+          // place the number: tap the graduation
+          const placeFn = (stage, api) => {
+              let doneTap = false;
+              const line = numberLineSVG(start, step, null, [0, 10], (tapped, g) => {
+                if (doneTap) return;
+                doneTap = true;
+                const NS = "http://www.w3.org/2000/svg";
+                const mark = document.createElementNS(NS, "path");
+                const mx = 46 + (514 - 46) * (tapped === arrowIdx ? arrowIdx : arrowIdx) / 10;
+                mark.setAttribute("d", `M ${mx} 14 l -11 0 l 11 20 l 11 -20 z`);
+                mark.setAttribute("fill", tapped === arrowIdx ? "#2d9d78" : "#c9463d");
+                line.querySelector("svg").appendChild(mark);
+                const ok = tapped === arrowIdx;
+                api.done(ok, { given: start + tapped * step, correct: answer,
+                  method: `On avance de ${step} en ${step} : pars de ${start} et compte ${arrowIdx} intervalles.` });
+              });
+              stage.appendChild(line);
+          };
+          placeFn._kind = "place"; placeFn._arrowIdx = arrowIdx;
+          qs.push({ ask: `Touche la graduation qui correspond à ${answer}.`, stage: placeFn });
+        } else {
+          const wrong = [answer + step, answer - step, answer + 2 * step, answer - 2 * step]
+            .filter((v) => v >= 0 && v !== answer);
+          const choices = shuffle([answer, ...shuffle(wrong).slice(0, 3)]);
+          qs.push({
+            ask: "Quel nombre la flèche indique-t-elle ?",
+            stage: choiceStage(choices.map(String), choices.indexOf(answer),
+              { correct: answer,
+                method: `L'écart entre deux graduations vaut ${step}. Pars de ${start} et avance de ${step} en ${step}, ${arrowIdx} fois.` },
+              { top: () => numberLineSVG(start, step, arrowIdx, labels) })
+          });
+        }
+      });
+      return shuffle(qs);
+    }
+
+    /* =====================================================================
+       ➕ L'addition posée en colonnes — NC10
+       ===================================================================== */
+    function genAdditionPosee() {
+      const specs = [];
+      // 2-digit: one without, two with retenue
+      specs.push({ a: ri(21, 64), b: ri(12, 35), force: "none" });
+      specs.push({ a: ri(36, 89), b: ri(25, 68), force: "ret" });
+      specs.push({ a: ri(47, 96), b: ri(38, 87), force: "ret" });
+      // 3-digit
+      specs.push({ a: ri(123, 456), b: ri(112, 340), force: "any" });
+      specs.push({ a: ri(256, 789), b: ri(187, 654), force: "ret" });
+      specs.push({ a: ri(358, 876), b: ri(269, 745), force: "ret" });
+      const fix = (s) => {
+        // nudge b so the retenue situation matches the spec (best effort)
+        for (let t = 0; t < 60; t++) {
+          const ua = s.a % 10, ub = s.b % 10, da = Math.floor(s.a / 10) % 10, db = Math.floor(s.b / 10) % 10;
+          const hasRet = ua + ub >= 10 || da + db + (ua + ub >= 10 ? 1 : 0) >= 10;
+          if (s.force === "any" || (s.force === "ret") === hasRet) return s;
+          s.b += 3;
+        }
+        return s;
+      };
+      return specs.map((raw) => {
+        const { a, b } = fix({ ...raw });
+        const colFn = (stage, api) => columnAddition(stage, api, a, b);
+        colFn._kind = "coladd"; colFn._a = a; colFn._b = b;
+        return { ask: `Pose et calcule : ${a} + ${b}. Commence par les unités !`, stage: colFn };
+      });
+    }
+
+    function columnAddition(stage, api, a, b) {
+      const digits = Math.max(String(a).length, String(b).length);
+      const cols = digits; // result may need one extra column on the left
+      const pad = (n) => String(n).padStart(cols, " ").split("");
+      const da = pad(a), db = pad(b);
+      const sum = a + b;
+      const sumDigits = String(sum).padStart(cols + 1, " ").split("");
+      const names = ["unités", "dizaines", "centaines", "milliers"];
+      // steps from rightmost column to leftmost (incl. extra column if needed)
+      const steps = [];
+      let carry = 0;
+      for (let i = cols - 1; i >= -1; i--) {
+        const va = i >= 0 && da[i] !== " " ? +da[i] : 0;
+        const vb = i >= 0 && db[i] !== " " ? +db[i] : 0;
+        if (i === -1 && carry === 0) break;
+        const total = va + vb + carry;
+        steps.push({ col: i + 1, va, vb, carryIn: carry, digit: total % 10, carryOut: Math.floor(total / 10) });
+        carry = Math.floor(total / 10);
+      }
+      const totalSteps = steps.length + steps.filter((s) => s.carryOut > 0 && s.col > 1).length;
+
+      const grid = el("div", "coladd");
+      grid.style.gridTemplateColumns = `repeat(${cols + 2}, auto)`;
+      const cell = (cls, text) => { const c = el("div", "cell " + cls, text || ""); grid.appendChild(c); return c; };
+      // header
+      cell("head", "");
+      for (let i = 0; i <= cols; i++) {
+        const fromRight = cols - i;
+        const needed = i > 0 || String(sum).length > cols;
+        cell("head", needed && fromRight < names.length ? names[fromRight].slice(0, 4) + "." : "");
+      }
+      // retenue row
+      cell("ret", "");
+      const retCells = [];
+      for (let i = 0; i <= cols; i++) retCells.push(cell("ret", ""));
+      // a row
+      cell("", "");
+      cell("", sumDigits[0] === " " && cols === digits ? "" : "");
+      da.forEach((d) => cell("", d === " " ? "" : d));
+      // b row
+      cell("plus", "+");
+      cell("", "");
+      db.forEach((d) => cell("", d === " " ? "" : d));
+      // line
+      const line = el("div", "line");
+      grid.appendChild(line);
+      // result row
+      cell("", "");
+      const resCells = [];
+      for (let i = 0; i <= cols; i++) resCells.push(cell("res", ""));
+      // hide the extra left column cells if the sum doesn't need it
+      if (String(sum).length <= cols) {
+        [retCells[0], resCells[0]].forEach((c) => { c.style.visibility = "hidden"; });
+      }
+
+      const prompt = el("div", "step-prompt");
+      const padEl = el("div", "digit-pad");
+      let stepIdx = 0;
+      let phase = "digit"; // digit -> retenue
+      let score = 0;
+      let mistakesHere = 0;
+
+      const currentStep = () => steps[stepIdx];
+      function paintPrompt() {
+        const s = currentStep();
+        resCells.forEach((c) => c.classList.remove("current"));
+        retCells.forEach((c) => c.classList.remove("current"));
+        if (!s) { prompt.textContent = `${a} + ${b} = ${sum}`; return; }
+        const colName = names[cols - s.col] || "";
+        if (phase === "digit") {
+          resCells[s.col].classList.add("current");
+          if (s.col === 0) {
+            prompt.textContent = `Il reste la retenue : écris-la dans les ${colName}.`;
+          } else {
+            const carryTxt = s.carryIn ? ` + ${s.carryIn} de retenue` : "";
+            prompt.textContent = `Colonne des ${colName} : ${s.va} + ${s.vb}${carryTxt} = ? Écris le chiffre des ${colName}.`;
+          }
+        } else {
+          retCells[s.col - 1].classList.add("current");
+          prompt.textContent = `Et la retenue ? Écris-la au-dessus des ${names[cols - s.col + 1] || ""}.`;
+        }
+      }
+      function advance() {
+        const s = currentStep();
+        if (phase === "digit" && s.carryOut > 0 && s.col > 1) {
+          phase = "retenue";
+        } else {
+          phase = "digit";
+          stepIdx += 1;
+        }
+        if (stepIdx >= steps.length) {
+          paintPrompt();
+          const headline = mistakesHere === 0 ? null : `L'addition complète : ${a} + ${b} = ${sum}.`;
+          api.done({ score, total: totalSteps },
+            { headline, method: mistakesHere ? "On commence par les unités, puis les dizaines, puis les centaines, sans oublier la retenue." : null,
+              delay: 1500 });
+          return;
+        }
+        paintPrompt();
+      }
+      for (let dgt = 0; dgt <= 9; dgt++) {
+        const btn = el("button", "digit-btn", String(dgt));
+        btn.type = "button";
+        btn.addEventListener("click", () => {
+          const s = currentStep();
+          if (!s) return;
+          if (phase === "digit") {
+            const ok = dgt === s.digit;
+            const c = resCells[s.col];
+            c.textContent = String(s.digit);
+            c.classList.add(ok ? "ok" : "bad");
+            if (ok) score += 1;
+            else {
+              mistakesHere += 1;
+              const colName = names[cols - s.col] || "";
+              const total = s.va + s.vb + s.carryIn;
+              api.mistake({
+                full: `${a} + ${b} : colonne des ${colName}, ${s.va} + ${s.vb}${s.carryIn ? " + 1 de retenue" : ""} = ${total}, on écrit ${s.digit}`,
+                given: dgt,
+                method: s.carryOut ? `${total} ${colName}, c'est 1 ${names[cols - s.col + 1] || ""} et ${s.digit} ${colName}.` : null
+              });
+            }
+          } else {
+            const ok = dgt === s.carryOut;
+            const c = retCells[s.col - 1];
+            c.textContent = String(s.carryOut);
+            c.classList.add(ok ? "ok" : "bad");
+            if (ok) score += 1;
+            else {
+              mistakesHere += 1;
+              api.mistake({
+                full: `${a} + ${b} : la retenue vaut ${s.carryOut}`,
+                given: dgt,
+                method: "Quand une colonne dépasse 9, on retient 1 dans la colonne suivante."
+              });
+            }
+          }
+          advance();
+        });
+        padEl.appendChild(btn);
+      }
+      paintPrompt();
+      stage.append(grid, prompt, padEl);
+    }
+
+    /* =====================================================================
+       🍰 Les fractions — NC15–NC17 (+ colouring n/d, Dimitri's extension)
+       ===================================================================== */
+    const FRAC_NAMES = { 2: ["demi", "demis"], 3: ["tiers", "tiers"], 4: ["quart", "quarts"],
+      5: ["cinquième", "cinquièmes"], 6: ["sixième", "sixièmes"], 8: ["huitième", "huitièmes"], 10: ["dixième", "dixièmes"] };
+    const FRAC_DENS = [2, 3, 4, 5, 6, 8, 10];
+    function fracWords(num, den) {
+      const name = FRAC_NAMES[den][num === 1 ? 0 : 1];
+      return (num === 1 ? "un " : numberWords(num) + " ") + name;
+    }
+    function fracHTML(num, den) {
+      return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+    }
+    function bandeEl(den, colored, onTap) {
+      const bande = el("div", "bande");
+      const parts = [];
+      for (let i = 0; i < den; i++) {
+        const p = el("button", "part" + (colored && colored.has(i) ? " colored" : ""));
+        p.type = "button";
+        p.setAttribute("aria-label", `partie ${i + 1} sur ${den}`);
+        if (onTap) p.addEventListener("click", () => onTap(i, p));
+        else p.disabled = true;
+        parts.push(p);
+        bande.appendChild(p);
+      }
+      return { bande, parts };
+    }
+
+    function genFractions() {
+      const qs = [];
+      // colour n parts of the bande (unit fractions + extension 2/3, 3/4…)
+      const colourSpecs = shuffle([
+        { num: 1, den: 2 }, { num: 1, den: 4 }, { num: 2, den: 3 }, { num: 3, den: 4 },
+        { num: 1, den: 3 }, { num: 2, den: 5 }, { num: 3, den: 8 }, { num: 1, den: 10 }
+      ]).slice(0, 4);
+      colourSpecs.forEach(({ num, den }) => {
+        const colourFn = (stage, api) => {
+            const colored = new Set();
+            let lockedF = false;
+            const { bande } = bandeEl(den, colored, (i, part) => {
+              if (lockedF) return;
+              if (colored.has(i)) { colored.delete(i); part.classList.remove("colored"); }
+              else { colored.add(i); part.classList.add("colored"); }
+            });
+            const label = el("div", "bande-label", "La bande entière vaut 1.");
+            const validate = el("button", "primary", "Valider ✓");
+            validate.type = "button";
+            validate.addEventListener("click", () => {
+              if (lockedF) return;
+              lockedF = true;
+              const ok = colored.size === num;
+              api.done(ok, {
+                given: `${colored.size} partie${colored.size > 1 ? "s" : ""} coloriée${colored.size > 1 ? "s" : ""}`,
+                correct: `${num}/${den} : on colorie ${num} partie${num > 1 ? "s" : ""} sur ${den}`,
+                method: `La bande est partagée en ${den} parties égales. Chaque partie vaut 1/${den}.`
+              });
+            });
+            const expr = el("div", "mid-expr");
+            expr.innerHTML = fracHTML(num, den) + " se lit " + fracWords(num, den);
+            stage.append(expr, bande, label, validate);
+        };
+        colourFn._kind = "colour"; colourFn._num = num; colourFn._den = den;
+        qs.push({ ask: `Colorie ${fracWords(num, den)} de la bande. Touche les parties, puis Valider.`, stage: colourFn });
+      });
+      // fraction -> name
+      for (let i = 0; i < 2; i++) {
+        const den = pick(FRAC_DENS), num = ri(1, Math.min(den - 1, 3));
+        const good = fracWords(num, den);
+        const wrong = new Set();
+        let guard = 0;
+        while (wrong.size < 3 && guard++ < 60) {
+          const d2 = pick(FRAC_DENS), n2 = ri(1, Math.min(d2 - 1, 3));
+          const w = fracWords(n2, d2);
+          if (w !== good) wrong.add(w);
+        }
+        const choices = shuffle([good, ...wrong]);
+        qs.push({
+          ask: `Comment se lit ${num}/${den} ?`,
+          stage: choiceStage(choices, choices.indexOf(good),
+            { correct: `${num}/${den} se lit ${good}`,
+              method: `Le nombre du bas dit en combien de parties on partage : des ${FRAC_NAMES[den][1]}.` },
+            { top: () => { const e = el("div", "big-expr"); e.innerHTML = fracHTML(num, den); return e; }, cols: 1 })
+        });
+      }
+      // name -> fraction (read the coloured bande)
+      for (let i = 0; i < 2; i++) {
+        const den = pick(FRAC_DENS), num = ri(1, den - 1);
+        const colored = new Set(shuffle([...Array(den).keys()]).slice(0, num));
+        const good = { html: fracHTML(num, den), label: `${num}/${den}` };
+        const wrong = new Set();
+        let guard = 0;
+        while (wrong.size < 3 && guard++ < 60) {
+          const d2 = pick(FRAC_DENS), n2 = ri(1, d2 - 1);
+          if (!(n2 === num && d2 === den)) wrong.add(`${n2}/${d2}`);
+        }
+        const choices = shuffle([good, ...[...wrong].map((w) => {
+          const [n2, d2] = w.split("/").map(Number);
+          return { html: fracHTML(n2, d2), label: w };
+        })]);
+        qs.push({
+          ask: "Quelle fraction de la bande est coloriée ?",
+          stage: choiceStage(choices, choices.indexOf(good),
+            { correct: `${num} partie${num > 1 ? "s" : ""} coloriée${num > 1 ? "s" : ""} sur ${den} : c'est ${num}/${den}, ${fracWords(num, den)}`,
+              method: "Compte les parties coloriées, puis toutes les parties de la bande." },
+            { top: () => bandeEl(den, colored, null).bande })
+        });
+      }
+      // how many parts make the unit
+      for (let i = 0; i < 2; i++) {
+        const den = pick(FRAC_DENS);
+        const choices = shuffle([den, ...sampleDistinct(2, 12, 3, [den])]);
+        qs.push({
+          ask: `Combien de ${FRAC_NAMES[den][1]} faut-il pour faire la bande entière (1) ?`,
+          stage: choiceStage(choices.map(String), choices.indexOf(den),
+            { correct: `${den} ${FRAC_NAMES[den][1]} font 1`,
+              method: `La bande est partagée en ${den} parties égales, il les faut toutes.` },
+            { top: () => bandeEl(den, new Set(), null).bande })
+        });
+      }
+      return shuffle(qs);
+    }
+
+    /* =====================================================================
+       📐 Points alignés — G1
+       ===================================================================== */
+    function genPointsAlignes() {
+      const qs = [];
+      for (let i = 0; i < 8; i++) {
+        const aligned = i % 2 === 0;
+        // A and C define the line; B sits between them, on or off the line.
+        const ax = ri(50, 110), ay = ri(55, 155);
+        const cx = ri(450, 510), cy = ri(45, 165);
+        const t = 0.38 + Math.random() * 0.24;
+        let bx = ax + (cx - ax) * t, by = ay + (cy - ay) * t;
+        if (!aligned) {
+          const dx = cx - ax, dy = cy - ay, len = Math.hypot(dx, dy);
+          const off = ri(30, 52) * (Math.random() < 0.5 ? 1 : -1);
+          bx += (-dy / len) * off;
+          by += (dx / len) * off;
+          by = Math.max(34, Math.min(186, by));
+        }
+        const pts = [{ n: "A", x: ax, y: ay }, { n: "B", x: bx, y: by }, { n: "C", x: cx, y: cy }];
+        const pointsFn = (stage, api) => {
+            const W = 560, H = 220;
+            const wrap = el("div", "svg-stage");
+            const cross = (p) =>
+              `<g stroke="#16324f" stroke-width="3.5" stroke-linecap="round">` +
+              `<line x1="${p.x - 8}" y1="${p.y - 8}" x2="${p.x + 8}" y2="${p.y + 8}"/>` +
+              `<line x1="${p.x - 8}" y1="${p.y + 8}" x2="${p.x + 8}" y2="${p.y - 8}"/></g>` +
+              `<text x="${p.x}" y="${p.y - 16}" text-anchor="middle" font-size="27" font-weight="900" fill="#16324f">${p.n}</text>`;
+            wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="trois points A, B et C">${pts.map(cross).join("")}</svg>`;
+            stage.appendChild(wrap);
+            const choices = ["Alignés", "Pas alignés"];
+            const correctIdx = aligned ? 0 : 1;
+            const grid = el("div", "choices");
+            let answered = false;
+            const btns = choices.map((label, ci) => {
+              const b = el("button", "choice-btn", label);
+              b.type = "button";
+              b.addEventListener("click", () => {
+                if (answered) return;
+                answered = true;
+                btns.forEach((x) => { x.disabled = true; });
+                const ok = ci === correctIdx;
+                b.classList.add(ok ? "picked-ok" : "picked-bad");
+                if (!ok) btns[correctIdx].classList.add("reveal");
+                // draw the ruler line through A and C to check B
+                const NS = "http://www.w3.org/2000/svg";
+                const dx = cx - ax, dy = cy - ay, len = Math.hypot(dx, dy);
+                const ext = 46;
+                const line = document.createElementNS(NS, "line");
+                line.setAttribute("x1", ax - dx / len * ext);
+                line.setAttribute("y1", ay - dy / len * ext);
+                line.setAttribute("x2", cx + dx / len * ext);
+                line.setAttribute("y2", cy + dy / len * ext);
+                line.setAttribute("stroke", aligned ? "#2d9d78" : "#c9463d");
+                line.setAttribute("stroke-width", "3.5");
+                line.setAttribute("stroke-dasharray", "9 6");
+                line.setAttribute("stroke-linecap", "round");
+                const svg = wrap.querySelector("svg");
+                svg.insertBefore(line, svg.firstChild);
+                api.done(ok, {
+                  given: label,
+                  correct: aligned ? "A, B et C sont alignés" : "A, B et C ne sont pas alignés",
+                  method: aligned
+                    ? "La droite qui passe par A et C passe aussi par B : ils sont alignés."
+                    : "La droite qui passe par A et C ne passe pas par B : ils ne sont pas alignés.",
+                  delay: 1900
+                });
+              });
+              return b;
+            });
+            grid.replaceChildren(...btns);
+            stage.appendChild(grid);
+        };
+        pointsFn._kind = "points"; pointsFn._aligned = aligned;
+        qs.push({ ask: "Les points A, B et C sont-ils alignés ?", stage: pointsFn });
+      }
+      return shuffle(qs);
+    }
+
+    /* =====================================================================
+       📐 Mesurer des longueurs — GM1 + GM2
+       ===================================================================== */
+    function rulerSVG(startCm, endCm) {
+      const W = 560, H = 130, x0 = 30, pxPerCm = 50, y = 62;
+      const x = (cm) => x0 + cm * pxPerCm;
+      let inner = `<rect x="${x0 - 16}" y="${y - 34}" width="${10 * pxPerCm + 32}" height="76" rx="12" fill="#cfe8ff" stroke="#7fb2e5" stroke-width="2.5"/>`;
+      for (let mm = 0; mm <= 100; mm++) {
+        const cm = mm / 10;
+        const big = mm % 10 === 0, mid = mm % 5 === 0;
+        inner += `<line x1="${x(cm)}" y1="${y - 34}" x2="${x(cm)}" y2="${y - 34 + (big ? 24 : mid ? 16 : 10)}" stroke="#16324f" stroke-width="${big ? 2.6 : 1.4}"/>`;
+        if (big) inner += `<text x="${x(cm)}" y="${y + 30}" text-anchor="middle" font-size="21" font-weight="800" fill="#16324f">${cm}</text>`;
+      }
+      // the segment, drawn above the ruler
+      inner += `<line x1="${x(startCm)}" y1="${y - 48}" x2="${x(endCm)}" y2="${y - 48}" stroke="#d93b70" stroke-width="5" stroke-linecap="round"/>`;
+      inner += `<line x1="${x(startCm)}" y1="${y - 58}" x2="${x(startCm)}" y2="${y - 38}" stroke="#d93b70" stroke-width="3.5"/>`;
+      inner += `<line x1="${x(endCm)}" y1="${y - 58}" x2="${x(endCm)}" y2="${y - 38}" stroke="#d93b70" stroke-width="3.5"/>`;
+      const wrap = el("div", "svg-stage");
+      wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="règle graduée en centimètres">${inner}</svg>`;
+      return wrap;
+    }
+
+    function genMesurer() {
+      const qs = [];
+      // read a segment from 0
+      for (let i = 0; i < 2; i++) {
+        const len = ri(3, 10);
+        const choices = shuffle([len, ...sampleDistinct(1, 12, 3, [len])]);
+        qs.push({
+          ask: "Quelle est la longueur du segment rose ?",
+          stage: choiceStage(choices.map((v) => `${v} cm`), choices.indexOf(len),
+            { correct: `Le segment mesure ${len} cm`,
+              method: "On place le 0 de la règle au début du segment et on lit la graduation à la fin." },
+            { top: () => rulerSVG(0, len) })
+        });
+      }
+      // read a segment with an offset start
+      for (let i = 0; i < 2; i++) {
+        const start = ri(1, 4), len = ri(3, 10 - start), end = start + len;
+        const choices = shuffle([len, ...sampleDistinct(1, 12, 3, [len])]);
+        qs.push({
+          ask: "Quelle est la longueur du segment rose ? Attention, il ne commence pas à 0 !",
+          stage: choiceStage(choices.map((v) => `${v} cm`), choices.indexOf(len),
+            { correct: `Le segment mesure ${len} cm`,
+              method: `Il commence à ${start} cm et finit à ${end} cm : ${end} − ${start} = ${len} cm.` },
+            { top: () => rulerSVG(start, end) })
+        });
+      }
+      // conversions
+      const conv = [
+        () => { const m = ri(1, 5); return { ask: `${m} m, c'est combien de centimètres ?`, a: m * 100, unit: "cm",
+          correct: `${m} m = ${m * 100} cm`, method: "Dans 1 mètre, il y a 100 centimètres." }; },
+        () => { const cm = ri(11, 89); return { ask: `1 m ${cm} cm, c'est combien de centimètres ?`, a: 100 + cm, unit: "cm",
+          correct: `1 m ${cm} cm = 100 cm + ${cm} cm = ${100 + cm} cm`, method: "On convertit d'abord les mètres en centimètres : 1 m = 100 cm." }; },
+        () => { const cm = ri(11, 89); return { ask: `${100 + cm} cm, c'est 1 m et combien de centimètres ?`, a: cm, unit: "cm",
+          correct: `${100 + cm} cm = 1 m ${cm} cm`, method: "100 cm font 1 m, il reste les centimètres en plus." }; },
+        () => ({ ask: "La règle du tableau mesure 1 mètre. Combien de centimètres ?", a: 100, unit: "cm",
+          correct: "1 m = 100 cm", method: "Dans un mètre, il y a 100 centimètres." })
+      ];
+      shuffle(conv).slice(0, 2).forEach((make) => {
+        const q = make();
+        const choices = shuffle([q.a, ...sampleDistinct(Math.max(1, q.a - 60), q.a + 60, 3, [q.a])]);
+        qs.push({
+          ask: q.ask,
+          stage: choiceStage(choices.map((v) => `${v} ${q.unit}`), choices.indexOf(q.a),
+            { correct: q.correct, method: q.method })
+        });
+      });
+      // compare lengths in mixed units
+      for (let i = 0; i < 2; i++) {
+        const cmPart = ri(5, 85);
+        const left = 100 + cmPart;                       // 1 m cmPart cm, in cm
+        let right = left + pick([-30, -15, -5, 5, 15, 30]);
+        if (right < 60) right = left + 20;
+        const sign = left > right ? ">" : left < right ? "<" : "=";
+        const signs = ["<", "=", ">"];
+        qs.push({
+          ask: `Compare : 1 m ${cmPart} cm … ${right} cm. Touche le bon signe.`,
+          stage: choiceStage(signs, signs.indexOf(sign),
+            { correct: `1 m ${cmPart} cm ${sign} ${right} cm`,
+              method: `Pour comparer, on met la même unité : 1 m ${cmPart} cm = ${left} cm. On compare ${left} cm et ${right} cm.` },
+            { top: () => exprEl(`1 m ${cmPart} cm  ?  ${right} cm`, "mid-expr"), cols: 3, sign: true })
+        });
+      }
+      return shuffle(qs);
+    }
+
+    /* =====================================================================
+       Ateliers: lessons (trace écrite) + activities
+       ===================================================================== */
+    const ATELIERS = [
+      {
+        id: "nombres", icon: "🔢", name: "Les nombres", sub: "Dizaines, centaines, lettres…", color: "#6c5ce7",
+        lesson: { title: "Les nombres", lines: [
+          { html: "Dans un nombre à deux chiffres, le chiffre de <mark class=\"m1\">gauche</mark> indique le nombre de <mark class=\"m1\">dizaines</mark> et le chiffre de <mark class=\"m2\">droite</mark> le nombre d'<mark class=\"m2\">unités</mark> isolées." },
+          { cls: "ex", html: "<b>52</b>, c'est <mark class=\"m1\">5 dizaines</mark> et <mark class=\"m2\">2 unités</mark>." },
+          { html: "On peut écrire un même nombre de plusieurs façons :" },
+          { cls: "ex", html: "<b>71</b> = 7d 1u = 6d 11u = 70 + 1 = 60 + 11" },
+          { html: "Dans le <u>tableau des nombres</u>, en dessous d'un nombre, c'est <mark class=\"m4\">10 de plus</mark> ; au-dessus, <mark class=\"m4\">10 de moins</mark>." },
+          { html: "Une <mark class=\"m3\">centaine</mark>, c'est <mark class=\"m3\">dix dizaines</mark>. C'est aussi <mark class=\"m3\">cent unités</mark>." },
+          { cls: "ex", html: "<b>246</b>, c'est 246u, c'est aussi 24d 6u, c'est aussi 2c 4d 6u." },
+          { cls: "ex", html: "<b>358</b> = 300 + 50 + 8 = (3 × 100) + (5 × 10) + (8 × 1)" },
+          { html: "706 se lit <mark class=\"m1\">sept-cent-six</mark>. Pour les nombres de 100 à 199, on ne dit pas un-cent mais <mark class=\"m1\">cent</mark> : 150 se lit cent-cinquante." },
+          { html: "<i>Vingt</i> et <i>cent</i> se terminent par un <mark class=\"m2\">s</mark> quand ils sont multipliés, mais on ne met pas de s s'ils sont suivis d'un autre nombre." },
+          { html: "On relie par un <mark class=\"m4\">trait d'union</mark> tous les mots qui composent le nombre : cent-trois, cent-quatre-vingt-quatre." }
+        ]},
+        activities: [
+          { id: "dizaines", icon: "🧱", name: "Dizaines et unités", gen: genDizainesUnites },
+          { id: "ecritures", icon: "🔀", name: "Différentes écritures", gen: genEcritures },
+          { id: "tableau", icon: "🗂️", name: "Le tableau des nombres", gen: genTableau },
+          { id: "centaines", icon: "🏰", name: "Centaines, dizaines, unités", gen: genCentaines },
+          { id: "decomposer", icon: "🧩", name: "Décomposer un nombre", gen: genDecomposer },
+          { id: "lettres", icon: "🔤", name: "Les nombres en lettres", gen: genLettres }
+        ]
+      },
+      {
+        id: "comparer", icon: "⚖️", name: "Comparer et ranger", sub: "Plus grand, plus petit…", color: "#ff5d8f",
+        lesson: { title: "Comparer et ranger les nombres", lines: [
+          { html: "Je sais comparer deux nombres en utilisant les symboles <mark class=\"m1\">=</mark>, <mark class=\"m1\">&lt;</mark> et <mark class=\"m1\">&gt;</mark>." },
+          { cls: "ex", html: "<b>37 &gt; 35</b> : 37 est plus grand que 35. 37 est <u>supérieur</u> à 35." },
+          { cls: "ex", html: "<b>35 &lt; 37</b> : 35 est plus petit que 37. 35 est <u>inférieur</u> à 37." },
+          { html: "Pour comparer deux nombres, on compare les chiffres des <mark class=\"m2\">dizaines</mark> et, si nécessaire, les chiffres des <mark class=\"m2\">unités</mark>." },
+          { cls: "ex", html: "<b>75 &gt; 67</b> car son chiffre des dizaines est plus grand." },
+          { cls: "ex", html: "<b>73 &lt; 76</b> : le chiffre des dizaines est le même, je compare le chiffre des unités." },
+          { html: "Ranger des nombres dans l'<mark class=\"m4\">ordre croissant</mark>, c'est les écrire du plus petit au plus grand." },
+          { cls: "ex", html: "Dans l'ordre croissant : <b>52 &lt; 85 &lt; 108 &lt; 547</b>" },
+          { html: "Ranger des nombres dans l'<mark class=\"m3\">ordre décroissant</mark>, c'est les écrire du plus grand au plus petit." },
+          { cls: "ex", html: "Dans l'ordre décroissant : <b>547 &gt; 108 &gt; 85 &gt; 52</b>" }
+        ]},
+        activities: [
+          { id: "comparer", icon: "⚖️", name: "Comparer avec <, > et =", gen: genComparer },
+          { id: "ranger", icon: "🪜", name: "Ranger dans l'ordre", gen: genRanger }
+        ]
+      },
+      {
+        id: "demidroite", icon: "📏", name: "La demi-droite graduée", sub: "Trouve le nombre de la flèche", color: "#1e88e5",
+        lesson: { title: "Demi-droite graduée", lines: [
+          { html: "Sur une demi-droite graduée, les nombres sont rangés <mark class=\"m1\">du plus petit au plus grand</mark>." },
+          { html: "L'écart entre deux graduations successives est <mark class=\"m2\">toujours le même</mark> sur une même droite." },
+          { html: "Pour déterminer le nombre indiqué par la flèche, il faut d'abord trouver la <mark class=\"m3\">valeur de l'intervalle</mark> entre deux graduations." },
+          { cls: "ex", html: "Par exemple, on avance de <b>1 en 1</b>, de <b>5 en 5</b>, ou de <b>10 en 10</b>." },
+          { html: "Ensuite, on utilise un nombre déjà écrit comme <mark class=\"m4\">repère</mark> et on compte le nombre d'intervalles nécessaires pour atteindre le nombre indiqué par la flèche." },
+          { cls: "ex", html: "De 87 à 97 en 10 intervalles : on avance de 1 en 1. La flèche au milieu indique <b>92</b>." },
+          { cls: "ex", html: "De 0 à 100 en 10 intervalles : on avance de 10 en 10." }
+        ]},
+        activities: [
+          { id: "fleche", icon: "🎯", name: "Le nombre de la flèche", gen: genDemiDroite }
+        ]
+      },
+      {
+        id: "additionposee", icon: "➕", name: "L'addition posée", sub: "En colonnes, avec retenue", color: "#ff8a4c",
+        lesson: { title: "L'addition posée en colonnes", lines: [
+          { html: "<b>1.</b> Je pose l'addition en alignant les <mark class=\"m1\">unités sous les unités</mark>, les dizaines sous les dizaines et les centaines sous les centaines." },
+          { html: "<b>2.</b> Je commence par les <mark class=\"m2\">unités</mark> : 4 + 3 = 7. J'écris 7 unités au résultat." },
+          { html: "<b>3.</b> Je continue avec les <mark class=\"m3\">dizaines</mark> : 5 + 7 = 12. 12 dizaines, c'est 1 centaine et 2 dizaines. J'écris 2 dizaines au résultat et 1 centaine en <mark class=\"m3\">retenue</mark>." },
+          { html: "<b>4.</b> Je continue avec les <mark class=\"m4\">centaines</mark> : 1 + 3 + 2 = 6. J'écris 6 centaines au résultat." },
+          { html: "<b>5.</b> J'écris le résultat en ligne : <b>353 + 274 = 627</b>." }
+        ]},
+        activities: [
+          { id: "colonnes", icon: "🧮", name: "Additionner en colonnes", gen: genAdditionPosee }
+        ]
+      },
+      {
+        id: "fractions", icon: "🍰", name: "Les fractions", sub: "Demi, tiers, quart…", color: "#e84393",
+        lesson: { title: "Les fractions", lines: [
+          { html: "La bande de papier correspond à <mark class=\"m1\">une unité</mark>, c'est-à-dire à <b>1</b>." },
+          { html: "Si on partage la bande en <mark class=\"m2\">2 parties égales</mark>, chaque partie vaut <b>un demi</b> : 1/2 se lit un demi." },
+          { html: "Si on la partage en <mark class=\"m3\">3 parties égales</mark>, chaque partie vaut <b>un tiers</b> : 1/3 se lit un tiers." },
+          { html: "Si on la partage en <mark class=\"m4\">4 parties égales</mark>, chaque partie vaut <b>un quart</b> : 1/4 se lit un quart." },
+          { cls: "ex", html: "1/5 se lit un <b>cinquième</b>. 1/6 se lit un <b>sixième</b>." },
+          { cls: "ex", html: "1/8 se lit un <b>huitième</b>. 1/10 se lit un <b>dixième</b>." },
+          { html: "Le nombre du <mark class=\"m2\">bas</mark> dit en combien de parties on partage la bande. Le nombre du <mark class=\"m3\">haut</mark> dit combien de parties on colorie." },
+          { cls: "ex", html: "2/3 se lit <b>deux tiers</b> : on colorie 2 parties sur 3. 3/4 se lit <b>trois quarts</b>." }
+        ]},
+        activities: [
+          { id: "bande", icon: "🍰", name: "Colorier et lire les fractions", gen: genFractions }
+        ]
+      },
+      {
+        id: "points", icon: "📐", name: "Points alignés", sub: "Vérifier avec la règle", color: "#00b894",
+        lesson: { title: "Points alignés", lines: [
+          { html: "Je sais utiliser la <mark class=\"m1\">règle</mark> pour vérifier des alignements." },
+          { html: "Pour vérifier que les points A, B et C sont alignés, on trace une <mark class=\"m2\">droite</mark> qui passe par deux de ces points." },
+          { html: "On vérifie qu'elle passe par le <mark class=\"m3\">troisième point</mark>." },
+          { cls: "ex", html: "Les points <b>A, B et C</b> sont alignés." },
+          { cls: "ex", html: "Les points <b>D, E et F</b> ne sont pas alignés. Le point F n'est pas sur la droite qui passe par les points D et E." }
+        ]},
+        activities: [
+          { id: "alignes", icon: "📐", name: "Alignés ou pas ?", gen: genPointsAlignes }
+        ]
+      },
+      {
+        id: "mesurer", icon: "📐", name: "Mesurer des longueurs", sub: "Règle, mètres et centimètres", color: "#fdcb6e",
+        lesson: { title: "Mesure de longueurs", lines: [
+          { html: "Je sais utiliser une <mark class=\"m1\">règle graduée</mark> pour mesurer des segments." },
+          { cls: "ex", html: "La longueur du segment est 7 centimètres. On écrit <b>7 cm</b>." },
+          { html: "Je sais que, dans un mètre, il y a <mark class=\"m2\">100 centimètres</mark>." },
+          { cls: "ex", html: "La règle de tableau mesure 1 mètre. <b>1 m = 100 cm</b>" },
+          { html: "Pour comparer des longueurs, il faut qu'elles soient exprimées avec la <mark class=\"m3\">même unité</mark>." },
+          { cls: "ex", html: "1 m 25 cm = 100 cm + 25 cm = <b>125 cm</b>. Maintenant, je peux comparer 125 cm et 130 cm : <b>125 cm &lt; 130 cm</b>." }
+        ]},
+        activities: [
+          { id: "longueurs", icon: "📏", name: "Mesurer et comparer", gen: genMesurer }
+        ]
+      }
+    ];
+
+    /* ---------- menu ---------- */
+    function buildMenu() {
+      const grid = $("menuGrid");
+      const tiles = [];
+      const tile = (icon, name, sub, color, onClick, soon) => {
+        const t = el(soon ? "div" : "button", "msec-tile" + (soon ? " soon" : ""));
+        if (!soon) t.type = "button";
+        t.style.setProperty("--tile", color);
+        if (soon) {
+          t.setAttribute("aria-disabled", "true");
+          t.appendChild(el("span", "msec-badge", "Bientôt"));
+        }
+        t.append(
+          el("span", "msec-icon", icon),
+          el("span", "msec-name", name),
+          el("span", "msec-sub", sub)
+        );
+        if (!soon) {
+          t.appendChild(el("span", "msec-cta", "Jouer →"));
+          t.addEventListener("click", onClick);
+        }
+        return t;
+      };
+      tiles.push(tile("🧩", "Les compléments", "4 + ? = 8", "#36d1c4", () => showOnly("setupComp")));
+      tiles.push(tile("➕", "L’addition", "7 + 3 = ?", "#ff8a4c", () => showOnly("setupAdd")));
+      ATELIERS.forEach((a) => {
+        tiles.push(tile(a.icon, a.name, a.sub, a.color, () => openAtelier(a)));
+      });
+      tiles.push(tile("➖", "La soustraction", "8 − 3 = ?", "#ff5d8f", null, true));
+      tiles.push(tile("✖️", "Les tables", "Multiplication", "#7c4dff", null, true));
+      grid.replaceChildren(...tiles);
+    }
+
+    /* ---------- wiring ---------- */
     makeChoices("compChoices", compTargets, "comp");
     makeChoices("addChoices", addStarts, "add");
     makePad();
+    buildMenu();
     showOnly("mathHome");
 
-    $("goComp").addEventListener("click", () => showOnly("setupComp"));
-    $("goAdd").addEventListener("click", () => showOnly("setupAdd"));
     document.querySelectorAll("[data-menu]").forEach((b) => b.addEventListener("click", goMenu));
     $("againBtn").addEventListener("click", () => startQuiz(section, chosen));
     $("nextBtn").addEventListener("click", nextQuestion);
     $("quizMenuBtn").addEventListener("click", goMenu);
     $("otherBtn").addEventListener("click", () => showOnly(section === "comp" ? "setupComp" : "setupAdd"));
+
+    $("readBtn").addEventListener("click", () => {
+      if (!curAtelier) return;
+      speak(curAtelier.lesson.title + ". " + curAtelier.lesson.lines.map((l) => {
+        const tmp = el("div");
+        tmp.innerHTML = l.html;
+        return tmp.textContent;
+      }).join(" "));
+    });
+    $("gMenu").addEventListener("click", goMenu);
+    $("gLesson").addEventListener("click", () => { if (curAtelier) { renderLesson(); showOnly("lessonScreen"); } });
+    $("gSay").addEventListener("click", () => { const q = round[rqi]; if (q) speak(q.ask); });
+    $("endReplay").addEventListener("click", () => { if (curActivity) startActivity(curActivity); });
+    $("endActivities").addEventListener("click", () => { if (curAtelier) { renderLesson(); showOnly("lessonScreen"); } });
+    $("endLesson").addEventListener("click", () => { if (curAtelier) { renderLesson(); showOnly("lessonScreen"); } });
 
     document.addEventListener("keydown", (e) => {
       if ($("quizScreen").classList.contains("hidden")) return;
@@ -613,6 +2303,10 @@
         else submit();
       }
     });
+
+    /* exposed for tests */
+    window.__maths = { numberWords, fracWords, ATELIERS, starsFor,
+      get round() { return round; }, get rqi() { return rqi; } };
   </script>
 
 <script src="surprise.js"></script>
