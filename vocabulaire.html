@@ -505,6 +505,7 @@
             <button class="mode-option" data-group="o" type="button">[o]</button>
             <button class="mode-option" data-group="e" type="button">[e]</button>
             <button class="mode-option" data-group="ai" type="button">[ɛ]</button>
+            <button class="mode-option" data-group="aiLivre" type="button">[ɛ] livre</button>
             <button class="mode-option" data-group="s" type="button">[s]</button>
             <button class="mode-option" data-group="temps" type="button">[présent · passé · futur]</button>
             <button class="mode-option" data-group="invA" type="button">[<span class="gl">invariables</span><span class="gs">inv.</span> 1–6]</button>
@@ -614,7 +615,7 @@
       "un nez", "un pied", "une clef", "vous allez", "et - est", "assez", "chez", "mes - tes - ses", "les - des"
     ];
 
-    const WORDS_AI_EXISTING = [
+    const WORDS_AI = [
       "plein", "la neige", "la reine", "mais", "le lait", "il avait", "il était",
       "une forêt", "la tête", "la mer", "une fête", "après", "très"
     ];
@@ -669,15 +670,14 @@
       "une expression", "une expérience", "extraordinaire", "une explication", "expliquer"
     ];
 
-    // words added to the [ɛ] list on 2026-12-15; merged into a list already saved on a device
-    const AI_ADDED = [
+    // the nine spelling lists above, combined into their own group,
+    // "[ɛ] livre", separate from the original [ɛ] list (split 2026-12-15
+    // because the combined 59-word list was too long)
+    const WORDS_AI_LIVRE = [
       ...WORDS_EPS_EGRAVE, ...WORDS_EPS_ECIRC, ...WORDS_EPS_AI, ...WORDS_EPS_EI,
       ...WORDS_EPS_ET, ...WORDS_EPS_E_DOUBLE, ...WORDS_EPS_E_FINAL,
       ...WORDS_EPS_E_TWO_CONS, ...WORDS_EPS_E_X
     ];
-
-    // the original [ɛ] words plus the nine spelling lists above, combined into one group
-    const WORDS_AI = [...WORDS_AI_EXISTING, ...AI_ADDED];
 
     // [s] written "ss" between two vowels — from Charlie's book, 2026-12-07.
     // "un parasol" and "un tournesol" are listed in the book as exceptions
@@ -740,8 +740,8 @@
     const WORDS_INV_B = [...new Set([...WORDS_INV7, ...WORDS_INV8, ...WORDS_INV9, ...WORDS_INV10, ...WORDS_INV11, ...WORDS_INV12])];
     const WORDS_INV_C = [...new Set([...WORDS_INV13, ...WORDS_INV14])];
 
-    const GROUPS = { o: WORDS_O, e: WORDS_E, ai: WORDS_AI, s: WORDS_S, temps: WORDS_TEMPS, invA: WORDS_INV_A, invB: WORDS_INV_B, invC: WORDS_INV_C };
-    const GROUP_LABELS = { o: "[o]", e: "[e]", ai: "[ɛ]", s: "[s]", temps: "[présent · passé · futur]", invA: "[invariables 1–6]", invB: "[invariables 7–12]", invC: "[invariables 13–14]" };
+    const GROUPS = { o: WORDS_O, e: WORDS_E, ai: WORDS_AI, aiLivre: WORDS_AI_LIVRE, s: WORDS_S, temps: WORDS_TEMPS, invA: WORDS_INV_A, invB: WORDS_INV_B, invC: WORDS_INV_C };
+    const GROUP_LABELS = { o: "[o]", e: "[e]", ai: "[ɛ]", aiLivre: "[ɛ] livre", s: "[s]", temps: "[présent · passé · futur]", invA: "[invariables 1–6]", invB: "[invariables 7–12]", invC: "[invariables 13–14]" };
     // a device last left on one of the old separate lists opens on the matching combined list
     const OLD_GROUPS = { present: "temps", passe: "temps", futur: "temps", inv: "invA", inv1: "invA", inv2: "invA", inv3: "invA", sSS: "s", sC: "s", sCed: "s", siTI: "s" };
 
@@ -778,7 +778,7 @@
     function loadWords(g) {
       try {
         const raw = localStorage.getItem(storeKey(g));
-        if (raw) { const c = parseList(raw); if (c) return g === "e" ? mergeE(c) : g === "ai" ? mergeAdded(c, AI_ADDED) : c; }
+        if (raw) { const c = parseList(raw); if (c) return g === "e" ? mergeE(c) : g === "ai" ? stripBookWords(c) : c; }
         if (g === "o") { const old = localStorage.getItem(STORE_WORDS_OLD); if (old) { const c = parseList(old); if (c) return c; } }
       } catch (e) {}
       return GROUPS[g].slice();
@@ -788,10 +788,18 @@
       E_ADDED.forEach((w) => { if (!out.includes(w)) out.push(w); });
       return out;
     }
-    function mergeAdded(list, added) {
-      const out = list.slice();
-      added.forEach((w) => { if (!out.includes(w)) out.push(w); });
-      return out;
+    // The [ɛ] livre words were briefly merged into the [ɛ] list on
+    // 2026-12-15 before the two were split into separate groups, so a
+    // list saved on a device may still contain them. Strip them back
+    // out, keeping the original words and any custom words, and save
+    // the cleaned list so the migration sticks. Idempotent.
+    function stripBookWords(list) {
+      const out = list.filter((w) => !WORDS_AI_LIVRE.includes(w));
+      const cleaned = out.length ? out : GROUPS.ai.slice();
+      if (cleaned.length !== list.length) {
+        try { localStorage.setItem(storeKey("ai"), JSON.stringify(cleaned)); } catch (e) {}
+      }
+      return cleaned;
     }
     function saveWords(arr) { try { localStorage.setItem(storeKey(group), JSON.stringify(arr)); } catch (e) {} }
     function loadGroup() { try { let g = localStorage.getItem(STORE_GROUP); if (OLD_GROUPS[g]) g = OLD_GROUPS[g]; return GROUPS[g] ? g : "o"; } catch (e) { return "o"; } }
