@@ -614,10 +614,70 @@
       "un nez", "un pied", "une clef", "vous allez", "et - est", "assez", "chez", "mes - tes - ses", "les - des"
     ];
 
-    const WORDS_AI = [
+    const WORDS_AI_EXISTING = [
       "plein", "la neige", "la reine", "mais", "le lait", "il avait", "il était",
       "une forêt", "la tête", "la mer", "une fête", "après", "très"
     ];
+
+    // [ɛ] written "è" — from Charlie's book, 2026-12-15.
+    const WORDS_EPS_EGRAVE = [
+      "un problème", "un élève", "la lumière", "une rivière", "fidèle"
+    ];
+
+    // [ɛ] written "ê" — from Charlie's book, 2026-12-15.
+    // "une fête" and "la tête" are in the book list too, but are
+    // already in the [ɛ] group above, so they are not repeated here.
+    const WORDS_EPS_ECIRC = [
+      "une fenêtre", "vous êtes", "même"
+    ];
+
+    // [ɛ] written "ai" — from Charlie's book, 2026-12-15.
+    const WORDS_EPS_AI = [
+      "faire - j’ai fait", "du lait", "la laine", "une prairie", "aimer - j’aime"
+    ];
+
+    // [ɛ] written "ei" — from Charlie's book, 2026-12-15.
+    // "la reine" is in the book list too, but is already in the
+    // [ɛ] group above, so it is not repeated here.
+    const WORDS_EPS_EI = [
+      "un peigne", "la peine", "beige"
+    ];
+
+    // [ɛ] written "et" at the end of a masculine word — from Charlie's book, 2026-12-15.
+    const WORDS_EPS_ET = [
+      "un jouet", "un objet", "un billet", "un tabouret", "un bouquet"
+    ];
+
+    // [ɛ] written "e" before two identical consonants — from Charlie's book, 2026-12-15.
+    const WORDS_EPS_E_DOUBLE = [
+      "la terre", "une pierre", "une échelle", "belle", "un dessin",
+      "dessiner", "je dessine", "une lettre", "les lunettes"
+    ];
+
+    // [ɛ] written "e" at the end of a word before a pronounced consonant — from Charlie's book, 2026-12-15.
+    const WORDS_EPS_E_FINAL = [
+      "le sel", "un bec", "un chef", "le ciel", "sec - sèche"
+    ];
+
+    // [ɛ] written "e" before two different consonants — from Charlie's book, 2026-12-15.
+    const WORDS_EPS_E_TWO_CONS = [
+      "la lecture", "un fermier", "l’herbe", "chercher", "je cherche", "vert - verte"
+    ];
+
+    // [ɛ] written "e" before the letter x — from Charlie's book, 2026-12-15.
+    const WORDS_EPS_E_X = [
+      "une expression", "une expérience", "extraordinaire", "une explication", "expliquer"
+    ];
+
+    // words added to the [ɛ] list on 2026-12-15; merged into a list already saved on a device
+    const AI_ADDED = [
+      ...WORDS_EPS_EGRAVE, ...WORDS_EPS_ECIRC, ...WORDS_EPS_AI, ...WORDS_EPS_EI,
+      ...WORDS_EPS_ET, ...WORDS_EPS_E_DOUBLE, ...WORDS_EPS_E_FINAL,
+      ...WORDS_EPS_E_TWO_CONS, ...WORDS_EPS_E_X
+    ];
+
+    // the original [ɛ] words plus the nine spelling lists above, combined into one group
+    const WORDS_AI = [...WORDS_AI_EXISTING, ...AI_ADDED];
 
     // [s] written "ss" between two vowels — from Charlie's book, 2026-12-07.
     // "un parasol" and "un tournesol" are listed in the book as exceptions
@@ -718,7 +778,7 @@
     function loadWords(g) {
       try {
         const raw = localStorage.getItem(storeKey(g));
-        if (raw) { const c = parseList(raw); if (c) return g === "e" ? mergeE(c) : c; }
+        if (raw) { const c = parseList(raw); if (c) return g === "e" ? mergeE(c) : g === "ai" ? mergeAdded(c, AI_ADDED) : c; }
         if (g === "o") { const old = localStorage.getItem(STORE_WORDS_OLD); if (old) { const c = parseList(old); if (c) return c; } }
       } catch (e) {}
       return GROUPS[g].slice();
