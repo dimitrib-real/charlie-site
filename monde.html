@@ -1527,6 +1527,7 @@
       $("mistakeBlock").classList.toggle("hidden", mistakes.length === 0);
       $("openSheet").classList.toggle("hidden", mistakes.length === 0);
       makeConfetti(); showOnly("endScreen"); $("endScreen").scrollTop = 0;
+      if (window.CharlieSurprise) CharlieSurprise.maybeReveal(mistakes.length, total);
       if (mistakes.length === 0) react("good", 8); else react("bad", mistakes.length);
     }
     function makeConfetti() {
@@ -1618,6 +1619,7 @@
     $("sheetBack").addEventListener("click", () => showOnly("endScreen"));
     $("sheetPrint").addEventListener("click", () => { try { window.print(); } catch (e) {} });
   </script>
+<script src="surprise.js"></script>
 <script data-goatcounter="https://dimitrib-real.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

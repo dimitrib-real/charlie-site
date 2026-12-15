@@ -1016,6 +1016,7 @@
       $("openSheet").classList.toggle("hidden", lastMistakes.length === 0);
       makeConfetti();
       showOnly("endScreen");
+      if (window.CharlieSurprise) CharlieSurprise.maybeReveal(lastMistakes.length, deck.length);
       if (lastMistakes.length === 0) react("good", 8); else react("bad", lastMistakes.length);
     }
 
@@ -1167,6 +1168,7 @@
     $("resetEdit").addEventListener("click", () => { $("wordEditor").value = GROUPS[group].join("\n"); $("editMsg").textContent = ""; });
   </script>
 
+<script src="surprise.js"></script>
 <script data-goatcounter="https://dimitrib-real.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -724,6 +724,7 @@
       }
       makeConfetti("flashConfetti");
       showOnly("flashEnd");
+      if (window.CharlieSurprise) CharlieSurprise.maybeReveal(fMissed.size, fTotal);
       if (fMissed.size === 0) react("good", 8); else react("bad", fMissed.size);
     }
 
@@ -827,6 +828,7 @@
       $("openSheet").classList.toggle("hidden", sMistakes.length === 0);
       makeConfetti("spellConfetti");
       showOnly("spellEnd");
+      if (window.CharlieSurprise) CharlieSurprise.maybeReveal(sMistakes.length, sDeck.length);
       if (sMistakes.length === 0) react("good", 8); else react("bad", sMistakes.length);
     }
 
@@ -972,6 +974,7 @@
     $("resetEdit").addEventListener("click", () => { $("wordEditor").value = (editTarget === "spell" ? SPELL_UNITS[unit] : defaultFlashWords).join("\n"); $("editMsg").textContent = ""; });
   </script>
 
+<script src="surprise.js"></script>
 <script data-goatcounter="https://dimitrib-real.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

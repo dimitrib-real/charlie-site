@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le téléphone de Charlie 📱</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 18px 12px 28px; background: #fdf6ec; color: #223;
+         font-family: ui-rounded, system-ui, -apple-system, sans-serif; }
+  .wrap { max-width: 430px; margin: 0 auto; }
+  .phone { position: relative; border: 3px solid #223; border-radius: 36px; padding: 14px 14px 10px;
+           background: #fffdf8; box-shadow: 0 12px 32px rgba(60,40,0,.18); overflow: hidden; }
+  .phone:before { content: ""; position: absolute; inset: 0 0 auto 0; height: 66px; opacity: .75;
+           background: linear-gradient(90deg,#ffb25e 0 18%,#ffe66d 18% 34%,#8ee08a 34% 50%,#ff9ecb 50% 68%,#63c7e6 68% 100%); }
+  .name { position: relative; text-align: center; font-family: "Comic Sans MS","Segoe Print",cursive;
+          font-size: 26px; font-weight: 700; color: #173a8a; margin: 2px 0 12px; }
+  .top { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; }
+  .avatar { border: 2px solid #3157b7; border-radius: 8px; display: flex; align-items: center;
+            justify-content: center; min-height: 152px; background: #fff3f8; }
+  .apps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .app { border: 2px solid rgba(23,58,138,.55); border-radius: 16px; min-height: 52px; padding: 5px 4px;
+         font: 700 15px ui-rounded, system-ui, sans-serif; color: #173a8a; cursor: pointer; position: relative; }
+  .app:active { transform: scale(.96); }
+  .app.on { outline: 3px solid #173a8a; outline-offset: 1px; }
+  .app i { position: absolute; right: 5px; bottom: 2px; color: #159947; font-style: normal; font-size: 17px; }
+  .m{background:#d9c8ff}.v{background:#a9d8ff}.p{background:#9fc4ff}.r{background:#e3b8ff}
+  .ph{background:#a9d8ff}.j{background:#b8edb0}.f{background:#9fe6dd}
+  .panel { position: relative; margin-top: 12px; border-top: 2px solid #3157b7; padding-top: 10px; min-height: 222px; }
+  .row { display: block; width: 100%; text-align: left; background: none; border: 0;
+         border-bottom: 1.5px solid #7d9bdc; color: #223; cursor: pointer; padding: 7px 2px;
+         font: 600 16px "Comic Sans MS","Segoe Print",cursive; }
+  .title { font: 700 19px "Comic Sans MS","Segoe Print",cursive; color: #3157b7; margin: 0 0 8px; }
+  .note { font-size: 15px; line-height: 1.45; margin: 6px 0; }
+  .big { display: block; margin: 12px auto; border: 2px solid #173a8a; background: #ffe66d; color: #173a8a;
+         border-radius: 999px; padding: 11px 22px; font: 800 17px ui-rounded, system-ui, sans-serif; cursor: pointer; }
+  .big:active { transform: scale(.96); }
+  .keys { display: grid; grid-template-columns: repeat(7,1fr); gap: 5px; }
+  .key { border: 1.5px solid #3157b7; background: #fff; color: #223; border-radius: 7px; padding: 10px 0;
+         font: 800 15px ui-rounded, system-ui, sans-serif; cursor: pointer; }
+  .key:active, .key.hit { background: #ffe66d; color: #173a8a; }
+  .search { display: flex; gap: 7px; }
+  .search input { min-width: 0; flex: 1; border: 2px solid #3157b7; border-radius: 12px; padding: 10px; font-size: 15px; }
+  .search button { border: 0; border-radius: 12px; background: #3157b7; color: #fff; font-weight: 800; padding: 0 14px; cursor: pointer; }
+  .arena { position: relative; height: 160px; border: 2px solid #3157b7; border-radius: 14px; overflow: hidden;
+           background: linear-gradient(#bdeaff 0 68%, #9fe08a 68%); }
+  .star { position: absolute; width: 48px; height: 48px; border: 0; background: none; cursor: pointer; padding: 0;
+          transition: left .18s, top .18s; }
+  .scene { position: relative; height: 150px; border: 2px solid #3157b7; border-radius: 14px; overflow: hidden;
+           background: linear-gradient(#aee3ff 0 66%, #a5df91 66%); }
+  .sun { position: absolute; top: 14px; left: 16px; width: 38px; height: 38px; border-radius: 50%;
+         background: #ffd93d; border: 3px solid #f2a81d; }
+  .cloud { position: absolute; top: 24px; left: 65%; width: 64px; height: 24px; border-radius: 999px; background: #fff; }
+  .playing .cloud { animation: drift 5s linear infinite alternate; }
+  .playing .sun { animation: bob 1.2s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: translateX(-55px); } to { transform: translateX(25px); } }
+  @keyframes bob { from { transform: translateY(0); } to { transform: translateY(10px); } }
+  .mount { position: absolute; bottom: 34px; left: 8%; right: 8%; height: 76px;
+           background: linear-gradient(135deg,transparent 49%,#8d9bb5 50%),linear-gradient(45deg,transparent 49%,#71809c 50%);
+           background-size: 33% 100%; background-repeat: repeat-x; }
+  .dates { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+  .date { border: 1.5px solid #3157b7; background: none; color: #223; border-radius: 999px; padding: 6px 12px;
+          font: 700 14px "Comic Sans MS", cursive; cursor: pointer; }
+  .bottom { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 2px; }
+  .heart { width: 58px; height: 48px; display: grid; place-items: center; font-size: 27px; }
+  .pink { background: #ff9ecb; border-radius: 48% 52% 45% 55%; }
+  .yellow { background: #f7ef62; border-radius: 52% 48% 55% 45%; }
+  .home { width: 62px; height: 62px; border-radius: 50%; border: 3px solid #8a4b00; cursor: pointer;
+          background: radial-gradient(circle,#ffb25e 0 28%,#f28c28 29% 52%,#ffb25e 53% 72%,#e8740c 73%); }
+  .home:active { transform: scale(.94); }
+  .score { font-weight: 800; text-align: center; margin: 8px 0 0; }
+  .back { display: block; text-align: center; margin-top: 16px; color: #3157b7; font-weight: 800; text-decoration: none; }
+  .locked { text-align: center; padding: 48px 22px; }
+  .locked .gift { font-size: 4rem; }
+  .locked h1 { color: #173a8a; font-family: "Comic Sans MS","Segoe Print",cursive; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="phone hidden" id="phone">
+    <div class="name">♡ Charlie Boutsikakis ♡</div>
+    <div class="top">
+      <div class="avatar">
+        <svg width="128" height="142" viewBox="0 0 128 142" role="img" aria-label="Fille aux très longues couettes">
+          <path d="M42 28 C18 34 16 92 8 112 C22 124 38 112 42 88 Z" fill="#b97a45"/>
+          <path d="M86 28 C110 34 112 92 120 112 C106 124 90 112 86 88 Z" fill="#b97a45"/>
+          <circle cx="64" cy="42" r="27" fill="#ffd9bd"/>
+          <path d="M37 40 C40 12 88 12 91 40 C78 24 50 24 37 40Z" fill="#8a5527"/>
+          <circle cx="54" cy="43" r="3.5" fill="#222"/><circle cx="74" cy="43" r="3.5" fill="#222"/>
+          <path d="M55 55 Q64 63 73 55" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="46" cy="53" r="5" fill="#ffabc4" opacity=".8"/><circle cx="82" cy="53" r="5" fill="#ffabc4" opacity=".8"/>
+          <path d="M52 70 L76 70 L92 116 L36 116 Z" fill="#4a90d9"/>
+          <path d="M52 76 L34 94 M76 76 L94 94" stroke="#ffd9bd" stroke-width="7" stroke-linecap="round"/>
+          <path d="M55 116 L53 132 M73 116 L75 132" stroke="#ffd9bd" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="apps" id="apps"></div>
+    </div>
+    <div class="panel" id="panel"></div>
+    <div class="bottom">
+      <div class="heart pink">♡</div>
+      <button type="button" class="home" id="homeBtn" aria-label="Accueil du téléphone"></button>
+      <div class="heart yellow">♡</div>
+    </div>
+  </div>
+
+  <div class="phone locked hidden" id="locked">
+    <div class="gift">🎁</div>
+    <h1>Chut… c'est une surprise !</h1>
+    <p class="note">Elle t'attend quand tu feras un <strong>sans-faute</strong> dans tes devoirs.</p>
+  </div>
+
+  <a class="back" href="index.html">← Retour aux devoirs</a>
+</div>
+
+<script>
+(function () {
+  var unlocked = false;
+  try { unlocked = localStorage.getItem("charlie-phone-unlocked") === "1"; } catch (e) {}
+  if (new URLSearchParams(location.search).get("papa") === "1") unlocked = true;
+  document.getElementById(unlocked ? "phone" : "locked").classList.remove("hidden");
+  if (!unlocked) return;
+
+  var apps = [["musique","Musi<br>que","m"],["vido","VIDO","v"],["piano","Piano","p"],
+              ["recherche","RE ?<br>cherch","r"],["photo","PHAU<br>TO","ph"],
+              ["jeux","jeux<br>video","j"],["filme","FILM<br>e","f"]];
+  var app = "home", score = 0, ctx = null;
+  try { score = parseInt(localStorage.getItem("charlie-phone-stars") || "0", 10) || 0; } catch (e) {}
+
+  function tone(f, d, delay, type) {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var t = ctx.currentTime + (delay || 0), o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(.22, t + .02);
+      g.gain.exponentialRampToValueAtTime(.0001, t + (d || .35));
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + (d || .35) + .05);
+    } catch (e) {}
+  }
+  function melody() {
+    [523,587,659,784,659,587,659,523,440,523,587,659,587,523].forEach(function (f, i) {
+      tone(f, .34, i * .24, "triangle");
+    });
+  }
+
+  var appsEl = document.getElementById("apps"), panel = document.getElementById("panel");
+  appsEl.innerHTML = apps.map(function (a) {
+    return '<button type="button" class="app ' + a[2] + '" data-app="' + a[0] + '">' + a[1] + "<i>✓</i></button>";
+  }).join("");
+  appsEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-app]"); if (!b) return;
+    app = b.dataset.app; render(); tone(660, .12, 0, "triangle");
+  });
+  document.getElementById("homeBtn").addEventListener("click", function () {
+    app = "home"; render(); tone(440, .15, 0, "triangle");
+  });
+
+  function scene(caption) {
+    return '<div class="scene" id="scene"><div class="sun"></div><div class="cloud"></div><div class="mount"></div></div>' +
+           '<p class="note" style="text-align:center">' + caption + "</p>" +
+           '<button type="button" class="big" id="playBtn">▶ Play</button>';
+  }
+  function bindPlay() {
+    var b = document.getElementById("playBtn"), s = document.getElementById("scene");
+    if (!b) return;
+    b.addEventListener("click", function () {
+      var on = s.classList.toggle("playing");
+      b.textContent = on ? "⏸ Pause" : "▶ Play";
+      if (on) melody();
+    });
+  }
+
+  function render() {
+    document.querySelectorAll(".app").forEach(function (b) {
+      b.classList.toggle("on", b.dataset.app === app);
+    });
+    if (app === "home") {
+      panel.innerHTML =
+        '<button type="button" class="row" data-go="musique">musique : Dama Dama…</button>' +
+        '<button type="button" class="row" data-go="photo">PHAUTO : Charlie bébé…</button>' +
+        '<button type="button" class="row" data-go="filme">filme : trolls…</button>' +
+        '<button type="button" class="row" data-go="jeux">jeux : super mario…</button>' +
+        '<button type="button" class="row" data-go="recherche">Recherche : anticonstitutionnellement</button>' +
+        '<p class="note" style="text-align:center">Touche une application ✓</p>';
+      panel.querySelectorAll("[data-go]").forEach(function (b) {
+        b.addEventListener("click", function () { app = b.dataset.go; render(); });
+      });
+    } else if (app === "musique") {
+      panel.innerHTML = '<p class="title">Musique ✓</p><p class="note">musique : Dama Dama…</p>' +
+        '<button type="button" class="big" id="songBtn">▶ Écouter</button>' +
+        '<p class="note" style="text-align:center" id="songNote">Prête ?</p>';
+      document.getElementById("songBtn").addEventListener("click", function () {
+        melody(); document.getElementById("songNote").textContent = "♪ ♫ ♪ ♫ ♪";
+      });
+    } else if (app === "piano") {
+      var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+      panel.innerHTML = '<p class="title">Piano</p><div class="keys">' + letters.map(function (l, i) {
+        return '<button type="button" class="key" data-i="' + i + '">' + l + "</button>";
+      }).join("") + '</div><p class="score" id="letterOut">Touche une lettre !</p>';
+      panel.querySelectorAll(".key").forEach(function (k) {
+        k.addEventListener("click", function () {
+          var i = +k.dataset.i;
+          tone(261.63 * Math.pow(2, (i % 14) / 12), .45, 0, "triangle");
+          document.getElementById("letterOut").textContent = "♪ " + letters[i] + " ♪";
+          k.classList.add("hit");
+          setTimeout(function () { k.classList.remove("hit"); }, 220);
+        });
+      });
+    } else if (app === "recherche") {
+      panel.innerHTML = '<p class="title">RE ? cherche</p>' +
+        '<div class="search"><input id="q" value="anticonstitutionnellement" aria-label="Recherche">' +
+        '<button type="button" id="goBtn">Chercher</button></div>' +
+        '<p class="note" id="ans">Le mot le plus long que Charlie connaît…</p>';
+      document.getElementById("goBtn").addEventListener("click", function () {
+        var q = document.getElementById("q").value.trim();
+        document.getElementById("ans").textContent =
+          "« " + q + " » — " + q.replace(/\s/g, "").length + " lettres ! Bravo Charlie ✓";
+        tone(784, .2, 0, "triangle"); tone(1046, .3, .16, "triangle");
+      });
+    } else if (app === "photo") {
+      panel.innerHTML = '<p class="title">PHAUTO ✓</p>' +
+        '<div class="scene"><div class="sun"></div><div class="cloud"></div><div class="mount"></div></div>' +
+        '<p class="note" style="text-align:center" id="cap">Charlie bébé…</p>' +
+        '<div class="dates">' + [0,1,2,3].map(function (i) {
+          return '<button type="button" class="date" data-i="' + i + '">Date</button>';
+        }).join("") + "</div>";
+      var caps = ["Charlie bébé…", "Les montagnes !", "Date : un beau jour", "Date : encore un beau jour"];
+      panel.querySelectorAll(".date").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.getElementById("cap").textContent = caps[+b.dataset.i];
+          tone(587, .15, 0, "triangle");
+        });
+      });
+    } else if (app === "jeux") {
+      panel.innerHTML = '<p class="title">jeux video ✓</p><p class="note">super mario… attrape l’étoile !</p>' +
+        '<div class="arena" id="arena"><button type="button" class="star" id="star" aria-label="Étoile">' +
+        '<svg viewBox="0 0 50 50" width="48" height="48"><path d="M25 3 L31 18 L47 19 L35 29 L39 45 L25 36 L11 45 L15 29 L3 19 L19 18Z" fill="#ffd93d" stroke="#c98a00" stroke-width="2.5"/></svg>' +
+        '</button></div><p class="score" id="scoreOut">Étoiles : ' + score + "</p>";
+      var star = document.getElementById("star"), arena = document.getElementById("arena");
+      function move() {
+        star.style.left = Math.random() * Math.max(10, arena.clientWidth - 58) + "px";
+        star.style.top = Math.random() * 100 + "px";
+      }
+      move();
+      star.addEventListener("click", function () {
+        score += 1;
+        try { localStorage.setItem("charlie-phone-stars", String(score)); } catch (e) {}
+        document.getElementById("scoreOut").textContent =
+          "Étoiles : " + score + (score % 10 === 0 ? " — BRAVO ! ✓" : "");
+        tone(880 + Math.min(score, 10) * 40, .18, 0, "triangle");
+        move();
+      });
+    } else if (app === "vido") {
+      panel.innerHTML = '<p class="title">VIDO ✓</p>' + scene("Une vidéo de Charlie…");
+      bindPlay();
+    } else if (app === "filme") {
+      panel.innerHTML = '<p class="title">FILMe ✓</p>' + scene("filme : trolls…");
+      bindPlay();
+    }
+  }
+  render();
+})();
+</script>
+<script data-goatcounter="https://dimitrib-real.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

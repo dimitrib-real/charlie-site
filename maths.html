@@ -506,6 +506,7 @@
       }
       makeConfetti();
       showOnly("resultsScreen");
+      if (window.CharlieSurprise) CharlieSurprise.maybeReveal(errors.length, questions.length);
       if (errors.length === 0) react("good", 8); else react("bad", errors.length);
     }
 
@@ -614,6 +615,7 @@
     });
   </script>
 
+<script src="surprise.js"></script>
 <script data-goatcounter="https://dimitrib-real.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
